@@ -94,6 +94,8 @@ optional-dependencies.all = [
   "fastmcp>=4.2",
   "typer>=0.29",
 ]
+# comver version; PyPI rejects 0.1.0 forever (its file names were used by an
+# earlier, deleted "climp" project), so the first release is 0.1.1
 dynamic = [ "version" ]
 
 urls.Changelog = "https://github.com/open-nudge/climp/blob/main/CHANGELOG.md"
