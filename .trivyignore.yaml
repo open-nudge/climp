@@ -23,6 +23,11 @@
 
 # enq: the only way to set an empty list in YAML
 vulnerabilities: [] # yamllint disable-line rule:brackets
-# enq: the only way to set an empty list in YAML
-licenses: [] # yamllint disable-line rule:brackets
+licenses:
+  # Windows only, required by mcp. Trivy does not map this license classifier
+  # to an SPDX identifier, PSF-2.0 itself is allowed in .trivy.yaml
+  - id: "Python Software Foundation License"
+    paths:
+      - "**/pywin32-*.dist-info/METADATA"
+    statement: "Declares the PSF license, but without an SPDX identifier"
 ...

@@ -4,3 +4,14 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Place project keywords below.
+
+cli
+mcp
+model-context-protocol
+typer
+argparse
+fastmcp
+rich
+docstring
+agents
+tools
