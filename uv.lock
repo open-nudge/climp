@@ -138,15 +138,6 @@ wheels = [
 ]
 
 [[package]]
-name = "binaryornot"
-version = "0.6.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/86/72/4755b85101f37707c71526a301c1203e413c715a0016ecb592de3d2dcfff/binaryornot-0.6.0.tar.gz", hash = "sha256:cc8d57cfa71d74ff8c28a7726734d53a851d02fad9e3a5581fb807f989f702f0", size = 478718, upload-time = "2026-03-08T16:26:28.804Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/0c/31cfaa6b56fe23488ecb993bc9fc526c0d84d89607decdf2a10776426c2e/binaryornot-0.6.0-py3-none-any.whl", hash = "sha256:900adfd5e1b821255ba7e63139b0396b14c88b9286e74e03b6f51e0200331337", size = 14185, upload-time = "2026-03-08T16:26:27.466Z" },
-]
-
-[[package]]
 name = "bleach"
 version = "6.4.0"
 source = { registry = "https://pypi.org/simple" }
@@ -495,6 +486,427 @@ wheels = [
 ]
 
 [[package]]
+name = "climp"
+source = { editable = "." }
+default-groups = ["dev-all"]
+
+[package.dev-dependencies]
+dev-agents = [
+    { name = "library-skills" },
+]
+dev-all = [
+    { name = "cairosvg" },
+    { name = "check-jsonschema" },
+    { name = "codespell" },
+    { name = "cogapp" },
+    { name = "cogeol" },
+    { name = "comver", extra = ["hatchling"] },
+    { name = "conventional-pre-commit" },
+    { name = "coverage" },
+    { name = "cyclonedx-bom" },
+    { name = "git-cliff" },
+    { name = "guarddog", marker = "python_full_version < '3.14' and sys_platform != 'win32'" },
+    { name = "hatchling" },
+    { name = "hypothesis" },
+    { name = "interrogate" },
+    { name = "library-skills" },
+    { name = "markdown" },
+    { name = "mdformat" },
+    { name = "mdformat-footnote" },
+    { name = "mdformat-frontmatter" },
+    { name = "mdformat-gfm" },
+    { name = "mdformat-gfm-alerts" },
+    { name = "mdformat-mkdocs" },
+    { name = "mike" },
+    { name = "mkdocs-awesome-nav" },
+    { name = "mkdocs-gen-files" },
+    { name = "mkdocs-git-revision-date-localized-plugin" },
+    { name = "mkdocs-github-admonitions-plugin" },
+    { name = "mkdocs-jupyter" },
+    { name = "mkdocs-link-marker" },
+    { name = "mkdocs-literate-nav" },
+    { name = "mkdocs-material" },
+    { name = "mkdocs-minify-plugin" },
+    { name = "mkdocs-open-in-new-tab" },
+    { name = "mkdocs-redirects" },
+    { name = "mkdocs-section-index" },
+    { name = "mkdocstrings" },
+    { name = "mkdocstrings-python" },
+    { name = "mutmut" },
+    { name = "noqaexplain" },
+    { name = "pillow" },
+    { name = "poethepoet" },
+    { name = "prek" },
+    { name = "pygments" },
+    { name = "pyinilint" },
+    { name = "pymarkdownlnt" },
+    { name = "pymdown-extensions" },
+    { name = "pynudger" },
+    { name = "pyrefly" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-env" },
+    { name = "pytest-github-actions-annotate-failures" },
+    { name = "pytest-html" },
+    { name = "pytest-markdown-docs" },
+    { name = "pytest-mock" },
+    { name = "pytest-pretty-terminal" },
+    { name = "pytest-randomly" },
+    { name = "pytest-socket" },
+    { name = "pytest-timeout" },
+    { name = "python-sbom", extra = ["hatch"] },
+    { name = "reuse" },
+    { name = "ruff" },
+    { name = "shellcheck-py" },
+    { name = "spdx-tools" },
+    { name = "termynal" },
+    { name = "tomlkit" },
+    { name = "validate-pyproject" },
+    { name = "yamllint" },
+    { name = "zizmor" },
+]
+dev-bootstrap = [
+    { name = "uv" },
+]
+dev-build = [
+    { name = "comver", extra = ["hatchling"] },
+    { name = "hatchling" },
+    { name = "python-sbom", extra = ["hatch"] },
+    { name = "tomlkit" },
+]
+dev-citation = [
+    { name = "check-jsonschema" },
+]
+dev-commit = [
+    { name = "conventional-pre-commit" },
+]
+dev-docs = [
+    { name = "cairosvg" },
+    { name = "markdown" },
+    { name = "mike" },
+    { name = "mkdocs-awesome-nav" },
+    { name = "mkdocs-gen-files" },
+    { name = "mkdocs-git-revision-date-localized-plugin" },
+    { name = "mkdocs-github-admonitions-plugin" },
+    { name = "mkdocs-jupyter" },
+    { name = "mkdocs-link-marker" },
+    { name = "mkdocs-literate-nav" },
+    { name = "mkdocs-material" },
+    { name = "mkdocs-minify-plugin" },
+    { name = "mkdocs-open-in-new-tab" },
+    { name = "mkdocs-redirects" },
+    { name = "mkdocs-section-index" },
+    { name = "mkdocstrings" },
+    { name = "mkdocstrings-python" },
+    { name = "pillow" },
+    { name = "pygments" },
+    { name = "pymdown-extensions" },
+    { name = "termynal" },
+]
+dev-generation = [
+    { name = "cogapp" },
+    { name = "cogeol" },
+]
+dev-github = [
+    { name = "check-jsonschema" },
+    { name = "zizmor" },
+]
+dev-ini = [
+    { name = "pyinilint" },
+]
+dev-json = [
+    { name = "prek" },
+]
+dev-json5 = [
+    { name = "prek" },
+]
+dev-legal = [
+    { name = "reuse" },
+]
+dev-markdown = [
+    { name = "mdformat" },
+    { name = "mdformat-footnote" },
+    { name = "mdformat-frontmatter" },
+    { name = "mdformat-gfm" },
+    { name = "mdformat-gfm-alerts" },
+    { name = "mdformat-mkdocs" },
+    { name = "pymarkdownlnt" },
+]
+dev-prek = [
+    { name = "prek" },
+]
+dev-pyproject = [
+    { name = "validate-pyproject" },
+]
+dev-python = [
+    { name = "interrogate" },
+    { name = "noqaexplain" },
+    { name = "pynudger" },
+    { name = "ruff" },
+]
+dev-release = [
+    { name = "cyclonedx-bom" },
+    { name = "git-cliff" },
+    { name = "reuse" },
+    { name = "spdx-tools" },
+]
+dev-security = [
+    { name = "guarddog", marker = "python_full_version < '3.14' and sys_platform != 'win32'" },
+    { name = "zizmor" },
+]
+dev-shell = [
+    { name = "noqaexplain" },
+    { name = "shellcheck-py" },
+]
+dev-tasks = [
+    { name = "poethepoet" },
+]
+dev-tests = [
+    { name = "coverage" },
+    { name = "hypothesis" },
+    { name = "mutmut" },
+    { name = "pyrefly" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-env" },
+    { name = "pytest-github-actions-annotate-failures" },
+    { name = "pytest-html" },
+    { name = "pytest-markdown-docs" },
+    { name = "pytest-mock" },
+    { name = "pytest-pretty-terminal" },
+    { name = "pytest-randomly" },
+    { name = "pytest-socket" },
+    { name = "pytest-timeout" },
+]
+dev-text = [
+    { name = "codespell" },
+    { name = "prek" },
+]
+dev-toml = [
+    { name = "prek" },
+]
+dev-typing = [
+    { name = "coverage" },
+    { name = "hypothesis" },
+    { name = "mutmut" },
+    { name = "pyrefly" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-env" },
+    { name = "pytest-github-actions-annotate-failures" },
+    { name = "pytest-html" },
+    { name = "pytest-markdown-docs" },
+    { name = "pytest-mock" },
+    { name = "pytest-pretty-terminal" },
+    { name = "pytest-randomly" },
+    { name = "pytest-socket" },
+    { name = "pytest-timeout" },
+]
+dev-xml = [
+    { name = "prek" },
+]
+dev-yaml = [
+    { name = "noqaexplain" },
+    { name = "yamllint" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev-agents = [{ name = "library-skills", specifier = ">=0.0.21" }]
+dev-all = [
+    { name = "cairosvg", specifier = ">=2" },
+    { name = "check-jsonschema", specifier = ">=0.31.2" },
+    { name = "codespell", specifier = ">=2" },
+    { name = "cogapp", specifier = ">=3" },
+    { name = "cogeol", specifier = ">=0.1.5" },
+    { name = "comver", extras = ["hatchling"], specifier = ">=1" },
+    { name = "conventional-pre-commit", specifier = ">=4" },
+    { name = "coverage", specifier = ">=7" },
+    { name = "cyclonedx-bom", specifier = ">=7" },
+    { name = "git-cliff", specifier = ">=2" },
+    { name = "guarddog", marker = "python_full_version < '3.14' and sys_platform != 'win32'", specifier = ">=3.2.0" },
+    { name = "hatchling", specifier = ">=1" },
+    { name = "hypothesis", specifier = ">=6" },
+    { name = "interrogate", specifier = ">=1" },
+    { name = "library-skills", specifier = ">=0.0.21" },
+    { name = "markdown", specifier = ">=3" },
+    { name = "mdformat", specifier = ">=0.7.19" },
+    { name = "mdformat-footnote", specifier = ">=0.1.1" },
+    { name = "mdformat-frontmatter", specifier = ">=2" },
+    { name = "mdformat-gfm", specifier = ">=0.3.7" },
+    { name = "mdformat-gfm-alerts", specifier = ">=1" },
+    { name = "mdformat-mkdocs", specifier = ">=4" },
+    { name = "mike", specifier = ">=2" },
+    { name = "mkdocs-awesome-nav", specifier = ">=3" },
+    { name = "mkdocs-gen-files", specifier = ">=0.5.0" },
+    { name = "mkdocs-git-revision-date-localized-plugin", specifier = ">=1" },
+    { name = "mkdocs-github-admonitions-plugin", specifier = ">=0.0.3" },
+    { name = "mkdocs-jupyter", specifier = ">=0.25.1" },
+    { name = "mkdocs-link-marker", specifier = ">=0.1.3" },
+    { name = "mkdocs-literate-nav", specifier = ">=0.6.0" },
+    { name = "mkdocs-material", specifier = ">=9" },
+    { name = "mkdocs-minify-plugin", specifier = ">=0.8.0" },
+    { name = "mkdocs-open-in-new-tab", specifier = ">=1" },
+    { name = "mkdocs-redirects", specifier = ">=1" },
+    { name = "mkdocs-section-index", specifier = ">=0.3.4" },
+    { name = "mkdocstrings", specifier = ">=0.25.0" },
+    { name = "mkdocstrings-python", specifier = ">=1" },
+    { name = "mutmut", specifier = ">=3" },
+    { name = "noqaexplain", specifier = ">=2" },
+    { name = "pillow", specifier = ">=10" },
+    { name = "poethepoet", specifier = ">=0.37" },
+    { name = "prek", specifier = ">=0.3.4" },
+    { name = "pygments", specifier = ">=2" },
+    { name = "pyinilint", specifier = ">=0.17" },
+    { name = "pymarkdownlnt", specifier = ">=0.9.21" },
+    { name = "pymdown-extensions", specifier = ">=10" },
+    { name = "pynudger", specifier = ">=3" },
+    { name = "pyrefly", specifier = ">=0.64.1" },
+    { name = "pytest", specifier = ">=8" },
+    { name = "pytest-asyncio", specifier = ">=1" },
+    { name = "pytest-env", specifier = ">=1" },
+    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.3" },
+    { name = "pytest-html", specifier = ">=4" },
+    { name = "pytest-markdown-docs", specifier = ">=0.9" },
+    { name = "pytest-mock", specifier = ">=3" },
+    { name = "pytest-pretty-terminal", specifier = ">=1" },
+    { name = "pytest-randomly", specifier = ">=3" },
+    { name = "pytest-socket", specifier = ">=0.7" },
+    { name = "pytest-timeout", specifier = ">=2" },
+    { name = "python-sbom", extras = ["hatch"], specifier = ">=0.3" },
+    { name = "reuse", specifier = ">=4" },
+    { name = "ruff", specifier = ">=0.5.6" },
+    { name = "shellcheck-py", specifier = ">=0.10.0" },
+    { name = "spdx-tools", specifier = ">=0.8.3" },
+    { name = "termynal", specifier = ">=0.12.1" },
+    { name = "tomlkit", specifier = ">=0.13" },
+    { name = "validate-pyproject", specifier = ">=0.18" },
+    { name = "yamllint", specifier = ">=1" },
+    { name = "zizmor", specifier = ">=1" },
+]
+dev-bootstrap = [{ name = "uv", specifier = ">=0.11.8" }]
+dev-build = [
+    { name = "comver", extras = ["hatchling"], specifier = ">=1" },
+    { name = "hatchling", specifier = ">=1" },
+    { name = "python-sbom", extras = ["hatch"], specifier = ">=0.3" },
+    { name = "tomlkit", specifier = ">=0.13" },
+]
+dev-citation = [{ name = "check-jsonschema", specifier = ">=0.31.2" }]
+dev-commit = [{ name = "conventional-pre-commit", specifier = ">=4" }]
+dev-docs = [
+    { name = "cairosvg", specifier = ">=2" },
+    { name = "markdown", specifier = ">=3" },
+    { name = "mike", specifier = ">=2" },
+    { name = "mkdocs-awesome-nav", specifier = ">=3" },
+    { name = "mkdocs-gen-files", specifier = ">=0.5.0" },
+    { name = "mkdocs-git-revision-date-localized-plugin", specifier = ">=1" },
+    { name = "mkdocs-github-admonitions-plugin", specifier = ">=0.0.3" },
+    { name = "mkdocs-jupyter", specifier = ">=0.25.1" },
+    { name = "mkdocs-link-marker", specifier = ">=0.1.3" },
+    { name = "mkdocs-literate-nav", specifier = ">=0.6.0" },
+    { name = "mkdocs-material", specifier = ">=9" },
+    { name = "mkdocs-minify-plugin", specifier = ">=0.8.0" },
+    { name = "mkdocs-open-in-new-tab", specifier = ">=1" },
+    { name = "mkdocs-redirects", specifier = ">=1" },
+    { name = "mkdocs-section-index", specifier = ">=0.3.4" },
+    { name = "mkdocstrings", specifier = ">=0.25.0" },
+    { name = "mkdocstrings-python", specifier = ">=1" },
+    { name = "pillow", specifier = ">=10" },
+    { name = "pygments", specifier = ">=2" },
+    { name = "pymdown-extensions", specifier = ">=10" },
+    { name = "termynal", specifier = ">=0.12.1" },
+]
+dev-generation = [
+    { name = "cogapp", specifier = ">=3" },
+    { name = "cogeol", specifier = ">=0.1.5" },
+]
+dev-github = [
+    { name = "check-jsonschema", specifier = ">=0.31.2" },
+    { name = "zizmor", specifier = ">=1" },
+]
+dev-ini = [{ name = "pyinilint", specifier = ">=0.17" }]
+dev-json = [{ name = "prek", specifier = ">=0.3.4" }]
+dev-json5 = [{ name = "prek", specifier = ">=0.3.4" }]
+dev-legal = [{ name = "reuse", specifier = ">=4" }]
+dev-markdown = [
+    { name = "mdformat", specifier = ">=0.7.19" },
+    { name = "mdformat-footnote", specifier = ">=0.1.1" },
+    { name = "mdformat-frontmatter", specifier = ">=2" },
+    { name = "mdformat-gfm", specifier = ">=0.3.7" },
+    { name = "mdformat-gfm-alerts", specifier = ">=1" },
+    { name = "mdformat-mkdocs", specifier = ">=4" },
+    { name = "pymarkdownlnt", specifier = ">=0.9.21" },
+]
+dev-prek = [{ name = "prek", specifier = ">=0.3.4" }]
+dev-pyproject = [{ name = "validate-pyproject", specifier = ">=0.18" }]
+dev-python = [
+    { name = "interrogate", specifier = ">=1" },
+    { name = "noqaexplain", specifier = ">=2" },
+    { name = "pynudger", specifier = ">=3" },
+    { name = "ruff", specifier = ">=0.5.6" },
+]
+dev-release = [
+    { name = "cyclonedx-bom", specifier = ">=7" },
+    { name = "git-cliff", specifier = ">=2" },
+    { name = "reuse", specifier = ">=4" },
+    { name = "spdx-tools", specifier = ">=0.8.3" },
+]
+dev-security = [
+    { name = "guarddog", marker = "python_full_version < '3.14' and sys_platform != 'win32'", specifier = ">=3.2.0" },
+    { name = "zizmor", specifier = ">=1" },
+]
+dev-shell = [
+    { name = "noqaexplain", specifier = ">=2" },
+    { name = "shellcheck-py", specifier = ">=0.10.0" },
+]
+dev-tasks = [{ name = "poethepoet", specifier = ">=0.37" }]
+dev-tests = [
+    { name = "coverage", specifier = ">=7" },
+    { name = "hypothesis", specifier = ">=6" },
+    { name = "mutmut", specifier = ">=3" },
+    { name = "pyrefly", specifier = ">=0.64.1" },
+    { name = "pytest", specifier = ">=8" },
+    { name = "pytest-asyncio", specifier = ">=1" },
+    { name = "pytest-env", specifier = ">=1" },
+    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.3" },
+    { name = "pytest-html", specifier = ">=4" },
+    { name = "pytest-markdown-docs", specifier = ">=0.9" },
+    { name = "pytest-mock", specifier = ">=3" },
+    { name = "pytest-pretty-terminal", specifier = ">=1" },
+    { name = "pytest-randomly", specifier = ">=3" },
+    { name = "pytest-socket", specifier = ">=0.7" },
+    { name = "pytest-timeout", specifier = ">=2" },
+]
+dev-text = [
+    { name = "codespell", specifier = ">=2" },
+    { name = "prek", specifier = ">=0.3.4" },
+]
+dev-toml = [{ name = "prek", specifier = ">=0.3.4" }]
+dev-typing = [
+    { name = "coverage", specifier = ">=7" },
+    { name = "hypothesis", specifier = ">=6" },
+    { name = "mutmut", specifier = ">=3" },
+    { name = "pyrefly", specifier = ">=0.64.1" },
+    { name = "pytest", specifier = ">=8" },
+    { name = "pytest-asyncio", specifier = ">=1" },
+    { name = "pytest-env", specifier = ">=1" },
+    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.3" },
+    { name = "pytest-html", specifier = ">=4" },
+    { name = "pytest-markdown-docs", specifier = ">=0.9" },
+    { name = "pytest-mock", specifier = ">=3" },
+    { name = "pytest-pretty-terminal", specifier = ">=1" },
+    { name = "pytest-randomly", specifier = ">=3" },
+    { name = "pytest-socket", specifier = ">=0.7" },
+    { name = "pytest-timeout", specifier = ">=2" },
+]
+dev-xml = [{ name = "prek", specifier = ">=0.3.4" }]
+dev-yaml = [
+    { name = "noqaexplain", specifier = ">=2" },
+    { name = "yamllint", specifier = ">=1" },
+]
+
+[[package]]
 name = "codespell"
 version = "2.4.3"
 source = { registry = "https://pypi.org/simple" }
@@ -589,25 +1001,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/b5/88/10e8daae487e373b44cf71cf95b333f2d0c8c7c5cfe79a4d95ad0117ee2e/conventional_pre_commit-4.5.0.tar.gz", hash = "sha256:cf7b018d435c3f47ea8b1e42c52169ad88fdde726603f0bf0e1bef7d27d8fd48", size = 27938, upload-time = "2026-10-29T19:35:58.129Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ed/db/c2cd84922c53f220249a50507bd134f13a4aa34465d21277c1e669f26c70/conventional_pre_commit-4.5.0-py3-none-any.whl", hash = "sha256:f4696da7be7998dff6b7fe33a7ff4d2e87fed18bd77967e26346628d99ed8f29", size = 16904, upload-time = "2026-10-29T19:35:56.871Z" },
-]
-
-[[package]]
-name = "cookiecutter"
-version = "2.7.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "arrow" },
-    { name = "binaryornot" },
-    { name = "click" },
-    { name = "jinja2" },
-    { name = "python-slugify" },
-    { name = "pyyaml" },
-    { name = "requests" },
-    { name = "rich" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/92/03/f4c96d8fd4f5e8af0210bf896eb63927f35d3014a8e8f3bf9d2c43ad3332/cookiecutter-2.7.1.tar.gz", hash = "sha256:ca7bb7bc8c6ff441fbf53921b5537668000e38d56e28d763a1b73975c66c6138", size = 142854, upload-time = "2026-03-04T04:06:02.786Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/14/a9/8c855c14b401dc67d20739345295af5afce5e930a69600ab20f6cfa50b5c/cookiecutter-2.7.1-py3-none-any.whl", hash = "sha256:cee50defc1eaa7ad0071ee9b9893b746c1b3201b66bf4d3686d0f127c8ed6cf9", size = 41317, upload-time = "2026-03-04T04:06:01.221Z" },
 ]
 
 [[package]]
@@ -2220,431 +2613,6 @@ wheels = [
 ]
 
 [[package]]
-name = "opentemplate"
-source = { editable = "." }
-default-groups = ["dev-all"]
-
-[package.dev-dependencies]
-dev-agents = [
-    { name = "library-skills" },
-]
-dev-all = [
-    { name = "cairosvg" },
-    { name = "check-jsonschema" },
-    { name = "codespell" },
-    { name = "cogapp" },
-    { name = "cogeol" },
-    { name = "comver", extra = ["hatchling"] },
-    { name = "conventional-pre-commit" },
-    { name = "coverage" },
-    { name = "cyclonedx-bom" },
-    { name = "git-cliff" },
-    { name = "guarddog", marker = "python_full_version < '3.14' and sys_platform != 'win32'" },
-    { name = "hatchling" },
-    { name = "hypothesis" },
-    { name = "interrogate" },
-    { name = "library-skills" },
-    { name = "markdown" },
-    { name = "mdformat" },
-    { name = "mdformat-footnote" },
-    { name = "mdformat-frontmatter" },
-    { name = "mdformat-gfm" },
-    { name = "mdformat-gfm-alerts" },
-    { name = "mdformat-mkdocs" },
-    { name = "mike" },
-    { name = "mkdocs-awesome-nav" },
-    { name = "mkdocs-gen-files" },
-    { name = "mkdocs-git-revision-date-localized-plugin" },
-    { name = "mkdocs-github-admonitions-plugin" },
-    { name = "mkdocs-jupyter" },
-    { name = "mkdocs-link-marker" },
-    { name = "mkdocs-literate-nav" },
-    { name = "mkdocs-material" },
-    { name = "mkdocs-minify-plugin" },
-    { name = "mkdocs-open-in-new-tab" },
-    { name = "mkdocs-redirects" },
-    { name = "mkdocs-section-index" },
-    { name = "mkdocstrings" },
-    { name = "mkdocstrings-python" },
-    { name = "mutmut" },
-    { name = "noqaexplain" },
-    { name = "pillow" },
-    { name = "poethepoet" },
-    { name = "prek" },
-    { name = "pygments" },
-    { name = "pyinilint" },
-    { name = "pymarkdownlnt" },
-    { name = "pymdown-extensions" },
-    { name = "pynudger" },
-    { name = "pyrefly" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-env" },
-    { name = "pytest-github-actions-annotate-failures" },
-    { name = "pytest-html" },
-    { name = "pytest-markdown-docs" },
-    { name = "pytest-mock" },
-    { name = "pytest-pretty-terminal" },
-    { name = "pytest-randomly" },
-    { name = "pytest-socket" },
-    { name = "pytest-timeout" },
-    { name = "python-sbom", extra = ["hatch"] },
-    { name = "reuse" },
-    { name = "ruff" },
-    { name = "shellcheck-py" },
-    { name = "spdx-tools" },
-    { name = "termynal" },
-    { name = "tomlkit" },
-    { name = "validate-pyproject" },
-    { name = "yamllint" },
-    { name = "zizmor" },
-]
-dev-bootstrap = [
-    { name = "uv" },
-]
-dev-build = [
-    { name = "comver", extra = ["hatchling"] },
-    { name = "hatchling" },
-    { name = "python-sbom", extra = ["hatch"] },
-    { name = "tomlkit" },
-]
-dev-citation = [
-    { name = "check-jsonschema" },
-]
-dev-commit = [
-    { name = "conventional-pre-commit" },
-]
-dev-docs = [
-    { name = "cairosvg" },
-    { name = "markdown" },
-    { name = "mike" },
-    { name = "mkdocs-awesome-nav" },
-    { name = "mkdocs-gen-files" },
-    { name = "mkdocs-git-revision-date-localized-plugin" },
-    { name = "mkdocs-github-admonitions-plugin" },
-    { name = "mkdocs-jupyter" },
-    { name = "mkdocs-link-marker" },
-    { name = "mkdocs-literate-nav" },
-    { name = "mkdocs-material" },
-    { name = "mkdocs-minify-plugin" },
-    { name = "mkdocs-open-in-new-tab" },
-    { name = "mkdocs-redirects" },
-    { name = "mkdocs-section-index" },
-    { name = "mkdocstrings" },
-    { name = "mkdocstrings-python" },
-    { name = "pillow" },
-    { name = "pygments" },
-    { name = "pymdown-extensions" },
-    { name = "termynal" },
-]
-dev-generation = [
-    { name = "cogapp" },
-    { name = "cogeol" },
-]
-dev-github = [
-    { name = "check-jsonschema" },
-    { name = "zizmor" },
-]
-dev-ini = [
-    { name = "pyinilint" },
-]
-dev-json = [
-    { name = "prek" },
-]
-dev-json5 = [
-    { name = "prek" },
-]
-dev-legal = [
-    { name = "reuse" },
-]
-dev-markdown = [
-    { name = "mdformat" },
-    { name = "mdformat-footnote" },
-    { name = "mdformat-frontmatter" },
-    { name = "mdformat-gfm" },
-    { name = "mdformat-gfm-alerts" },
-    { name = "mdformat-mkdocs" },
-    { name = "pymarkdownlnt" },
-]
-dev-prek = [
-    { name = "prek" },
-]
-dev-pyproject = [
-    { name = "validate-pyproject" },
-]
-dev-python = [
-    { name = "interrogate" },
-    { name = "noqaexplain" },
-    { name = "pynudger" },
-    { name = "ruff" },
-]
-dev-release = [
-    { name = "cyclonedx-bom" },
-    { name = "git-cliff" },
-    { name = "reuse" },
-    { name = "spdx-tools" },
-]
-dev-security = [
-    { name = "guarddog", marker = "python_full_version < '3.14' and sys_platform != 'win32'" },
-    { name = "zizmor" },
-]
-dev-shell = [
-    { name = "noqaexplain" },
-    { name = "shellcheck-py" },
-]
-dev-tasks = [
-    { name = "poethepoet" },
-]
-dev-template-setup = [
-    { name = "cookiecutter" },
-]
-dev-tests = [
-    { name = "coverage" },
-    { name = "hypothesis" },
-    { name = "mutmut" },
-    { name = "pyrefly" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-env" },
-    { name = "pytest-github-actions-annotate-failures" },
-    { name = "pytest-html" },
-    { name = "pytest-markdown-docs" },
-    { name = "pytest-mock" },
-    { name = "pytest-pretty-terminal" },
-    { name = "pytest-randomly" },
-    { name = "pytest-socket" },
-    { name = "pytest-timeout" },
-]
-dev-text = [
-    { name = "codespell" },
-    { name = "prek" },
-]
-dev-toml = [
-    { name = "prek" },
-]
-dev-typing = [
-    { name = "coverage" },
-    { name = "hypothesis" },
-    { name = "mutmut" },
-    { name = "pyrefly" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-env" },
-    { name = "pytest-github-actions-annotate-failures" },
-    { name = "pytest-html" },
-    { name = "pytest-markdown-docs" },
-    { name = "pytest-mock" },
-    { name = "pytest-pretty-terminal" },
-    { name = "pytest-randomly" },
-    { name = "pytest-socket" },
-    { name = "pytest-timeout" },
-]
-dev-xml = [
-    { name = "prek" },
-]
-dev-yaml = [
-    { name = "noqaexplain" },
-    { name = "yamllint" },
-]
-
-[package.metadata]
-
-[package.metadata.requires-dev]
-dev-agents = [{ name = "library-skills", specifier = ">=0.0.21" }]
-dev-all = [
-    { name = "cairosvg", specifier = ">=2" },
-    { name = "check-jsonschema", specifier = ">=0.31.2" },
-    { name = "codespell", specifier = ">=2" },
-    { name = "cogapp", specifier = ">=3" },
-    { name = "cogeol", specifier = ">=0.1.5" },
-    { name = "comver", extras = ["hatchling"], specifier = ">=1" },
-    { name = "conventional-pre-commit", specifier = ">=4" },
-    { name = "coverage", specifier = ">=7" },
-    { name = "cyclonedx-bom", specifier = ">=7" },
-    { name = "git-cliff", specifier = ">=2" },
-    { name = "guarddog", marker = "python_full_version < '3.14' and sys_platform != 'win32'", specifier = ">=3.2.0" },
-    { name = "hatchling", specifier = ">=1" },
-    { name = "hypothesis", specifier = ">=6" },
-    { name = "interrogate", specifier = ">=1" },
-    { name = "library-skills", specifier = ">=0.0.21" },
-    { name = "markdown", specifier = ">=3" },
-    { name = "mdformat", specifier = ">=0.7.19" },
-    { name = "mdformat-footnote", specifier = ">=0.1.1" },
-    { name = "mdformat-frontmatter", specifier = ">=2" },
-    { name = "mdformat-gfm", specifier = ">=0.3.7" },
-    { name = "mdformat-gfm-alerts", specifier = ">=1" },
-    { name = "mdformat-mkdocs", specifier = ">=4" },
-    { name = "mike", specifier = ">=2" },
-    { name = "mkdocs-awesome-nav", specifier = ">=3" },
-    { name = "mkdocs-gen-files", specifier = ">=0.5.0" },
-    { name = "mkdocs-git-revision-date-localized-plugin", specifier = ">=1" },
-    { name = "mkdocs-github-admonitions-plugin", specifier = ">=0.0.3" },
-    { name = "mkdocs-jupyter", specifier = ">=0.25.1" },
-    { name = "mkdocs-link-marker", specifier = ">=0.1.3" },
-    { name = "mkdocs-literate-nav", specifier = ">=0.6.0" },
-    { name = "mkdocs-material", specifier = ">=9" },
-    { name = "mkdocs-minify-plugin", specifier = ">=0.8.0" },
-    { name = "mkdocs-open-in-new-tab", specifier = ">=1" },
-    { name = "mkdocs-redirects", specifier = ">=1" },
-    { name = "mkdocs-section-index", specifier = ">=0.3.4" },
-    { name = "mkdocstrings", specifier = ">=0.25.0" },
-    { name = "mkdocstrings-python", specifier = ">=1" },
-    { name = "mutmut", specifier = ">=3" },
-    { name = "noqaexplain", specifier = ">=2" },
-    { name = "pillow", specifier = ">=10" },
-    { name = "poethepoet", specifier = ">=0.37" },
-    { name = "prek", specifier = ">=0.3.4" },
-    { name = "pygments", specifier = ">=2" },
-    { name = "pyinilint", specifier = ">=0.17" },
-    { name = "pymarkdownlnt", specifier = ">=0.9.21" },
-    { name = "pymdown-extensions", specifier = ">=10" },
-    { name = "pynudger", specifier = ">=3" },
-    { name = "pyrefly", specifier = ">=0.64.1" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-asyncio", specifier = ">=1" },
-    { name = "pytest-env", specifier = ">=1" },
-    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.3" },
-    { name = "pytest-html", specifier = ">=4" },
-    { name = "pytest-markdown-docs", specifier = ">=0.9" },
-    { name = "pytest-mock", specifier = ">=3" },
-    { name = "pytest-pretty-terminal", specifier = ">=1" },
-    { name = "pytest-randomly", specifier = ">=3" },
-    { name = "pytest-socket", specifier = ">=0.7" },
-    { name = "pytest-timeout", specifier = ">=2" },
-    { name = "python-sbom", extras = ["hatch"], specifier = ">=0.3" },
-    { name = "reuse", specifier = ">=4" },
-    { name = "ruff", specifier = ">=0.5.6" },
-    { name = "shellcheck-py", specifier = ">=0.10.0" },
-    { name = "spdx-tools", specifier = ">=0.8.3" },
-    { name = "termynal", specifier = ">=0.12.1" },
-    { name = "tomlkit", specifier = ">=0.13" },
-    { name = "validate-pyproject", specifier = ">=0.18" },
-    { name = "yamllint", specifier = ">=1" },
-    { name = "zizmor", specifier = ">=1" },
-]
-dev-bootstrap = [{ name = "uv", specifier = ">=0.11.8" }]
-dev-build = [
-    { name = "comver", extras = ["hatchling"], specifier = ">=1" },
-    { name = "hatchling", specifier = ">=1" },
-    { name = "python-sbom", extras = ["hatch"], specifier = ">=0.3" },
-    { name = "tomlkit", specifier = ">=0.13" },
-]
-dev-citation = [{ name = "check-jsonschema", specifier = ">=0.31.2" }]
-dev-commit = [{ name = "conventional-pre-commit", specifier = ">=4" }]
-dev-docs = [
-    { name = "cairosvg", specifier = ">=2" },
-    { name = "markdown", specifier = ">=3" },
-    { name = "mike", specifier = ">=2" },
-    { name = "mkdocs-awesome-nav", specifier = ">=3" },
-    { name = "mkdocs-gen-files", specifier = ">=0.5.0" },
-    { name = "mkdocs-git-revision-date-localized-plugin", specifier = ">=1" },
-    { name = "mkdocs-github-admonitions-plugin", specifier = ">=0.0.3" },
-    { name = "mkdocs-jupyter", specifier = ">=0.25.1" },
-    { name = "mkdocs-link-marker", specifier = ">=0.1.3" },
-    { name = "mkdocs-literate-nav", specifier = ">=0.6.0" },
-    { name = "mkdocs-material", specifier = ">=9" },
-    { name = "mkdocs-minify-plugin", specifier = ">=0.8.0" },
-    { name = "mkdocs-open-in-new-tab", specifier = ">=1" },
-    { name = "mkdocs-redirects", specifier = ">=1" },
-    { name = "mkdocs-section-index", specifier = ">=0.3.4" },
-    { name = "mkdocstrings", specifier = ">=0.25.0" },
-    { name = "mkdocstrings-python", specifier = ">=1" },
-    { name = "pillow", specifier = ">=10" },
-    { name = "pygments", specifier = ">=2" },
-    { name = "pymdown-extensions", specifier = ">=10" },
-    { name = "termynal", specifier = ">=0.12.1" },
-]
-dev-generation = [
-    { name = "cogapp", specifier = ">=3" },
-    { name = "cogeol", specifier = ">=0.1.5" },
-]
-dev-github = [
-    { name = "check-jsonschema", specifier = ">=0.31.2" },
-    { name = "zizmor", specifier = ">=1" },
-]
-dev-ini = [{ name = "pyinilint", specifier = ">=0.17" }]
-dev-json = [{ name = "prek", specifier = ">=0.3.4" }]
-dev-json5 = [{ name = "prek", specifier = ">=0.3.4" }]
-dev-legal = [{ name = "reuse", specifier = ">=4" }]
-dev-markdown = [
-    { name = "mdformat", specifier = ">=0.7.19" },
-    { name = "mdformat-footnote", specifier = ">=0.1.1" },
-    { name = "mdformat-frontmatter", specifier = ">=2" },
-    { name = "mdformat-gfm", specifier = ">=0.3.7" },
-    { name = "mdformat-gfm-alerts", specifier = ">=1" },
-    { name = "mdformat-mkdocs", specifier = ">=4" },
-    { name = "pymarkdownlnt", specifier = ">=0.9.21" },
-]
-dev-prek = [{ name = "prek", specifier = ">=0.3.4" }]
-dev-pyproject = [{ name = "validate-pyproject", specifier = ">=0.18" }]
-dev-python = [
-    { name = "interrogate", specifier = ">=1" },
-    { name = "noqaexplain", specifier = ">=2" },
-    { name = "pynudger", specifier = ">=3" },
-    { name = "ruff", specifier = ">=0.5.6" },
-]
-dev-release = [
-    { name = "cyclonedx-bom", specifier = ">=7" },
-    { name = "git-cliff", specifier = ">=2" },
-    { name = "reuse", specifier = ">=4" },
-    { name = "spdx-tools", specifier = ">=0.8.3" },
-]
-dev-security = [
-    { name = "guarddog", marker = "python_full_version < '3.14' and sys_platform != 'win32'", specifier = ">=3.2.0" },
-    { name = "zizmor", specifier = ">=1" },
-]
-dev-shell = [
-    { name = "noqaexplain", specifier = ">=2" },
-    { name = "shellcheck-py", specifier = ">=0.10.0" },
-]
-dev-tasks = [{ name = "poethepoet", specifier = ">=0.37" }]
-dev-template-setup = [{ name = "cookiecutter", specifier = ">=2" }]
-dev-tests = [
-    { name = "coverage", specifier = ">=7" },
-    { name = "hypothesis", specifier = ">=6" },
-    { name = "mutmut", specifier = ">=3" },
-    { name = "pyrefly", specifier = ">=0.64.1" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-asyncio", specifier = ">=1" },
-    { name = "pytest-env", specifier = ">=1" },
-    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.3" },
-    { name = "pytest-html", specifier = ">=4" },
-    { name = "pytest-markdown-docs", specifier = ">=0.9" },
-    { name = "pytest-mock", specifier = ">=3" },
-    { name = "pytest-pretty-terminal", specifier = ">=1" },
-    { name = "pytest-randomly", specifier = ">=3" },
-    { name = "pytest-socket", specifier = ">=0.7" },
-    { name = "pytest-timeout", specifier = ">=2" },
-]
-dev-text = [
-    { name = "codespell", specifier = ">=2" },
-    { name = "prek", specifier = ">=0.3.4" },
-]
-dev-toml = [{ name = "prek", specifier = ">=0.3.4" }]
-dev-typing = [
-    { name = "coverage", specifier = ">=7" },
-    { name = "hypothesis", specifier = ">=6" },
-    { name = "mutmut", specifier = ">=3" },
-    { name = "pyrefly", specifier = ">=0.64.1" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-asyncio", specifier = ">=1" },
-    { name = "pytest-env", specifier = ">=1" },
-    { name = "pytest-github-actions-annotate-failures", specifier = ">=0.3" },
-    { name = "pytest-html", specifier = ">=4" },
-    { name = "pytest-markdown-docs", specifier = ">=0.9" },
-    { name = "pytest-mock", specifier = ">=3" },
-    { name = "pytest-pretty-terminal", specifier = ">=1" },
-    { name = "pytest-randomly", specifier = ">=3" },
-    { name = "pytest-socket", specifier = ">=0.7" },
-    { name = "pytest-timeout", specifier = ">=2" },
-]
-dev-xml = [{ name = "prek", specifier = ">=0.3.4" }]
-dev-yaml = [
-    { name = "noqaexplain", specifier = ">=2" },
-    { name = "yamllint", specifier = ">=1" },
-]
-
-[[package]]
 name = "packageurl-python"
 version = "0.17.6"
 source = { registry = "https://pypi.org/simple" }
@@ -3485,18 +3453,6 @@ hatch = [
 ]
 
 [[package]]
-name = "python-slugify"
-version = "9.1.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "text-unidecode" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/bd/e8/26b1af09d728d604dc16427a39f53985b22a170dbd61addac3f48db73f03/python_slugify-9.1.3.tar.gz", hash = "sha256:90e997f2e0987239ce95e12f700086eb18e1d1d3ee22624fbbdbd095afca42b6", size = 66093, upload-time = "2026-10-07T01:06:20.101Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/47/67/5598c98725332a6a4084c7b622d5a1ebe7d6745c1d2f434c9e4e89e04cba/python_slugify-9.1.3-py3-none-any.whl", hash = "sha256:9aced0670e54c5603e2335c0fa9a4011ad4bc41ecb3c46e8097294c46fd60ed4", size = 16032, upload-time = "2026-10-07T01:06:18.891Z" },
-]
-
-[[package]]
 name = "python-whois"
 version = "0.9.6"
 source = { registry = "https://pypi.org/simple" }
@@ -4168,15 +4124,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/26/8c/ea13868e6008ed964837db011648e3e7766e0ecfa1b42d7b9a4cf0c228e2/termynal-0.14.0.tar.gz", hash = "sha256:2918a1a6cf468497fbb3a72dc3726743988829eef1136d0c78a81df70ec869f6", size = 178022, upload-time = "2026-03-16T16:56:21.539Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c3/8f/c089f7c9f9fc1da25e6271386e5df84e1f6e0b04d2f0b408939b51b2876f/termynal-0.14.0-py3-none-any.whl", hash = "sha256:b5147545e29256d35148251f5c2d3d23dec1d2fb0b4ba464ff330a7de8b56fc6", size = 11754, upload-time = "2026-03-16T16:56:22.76Z" },
-]
-
-[[package]]
-name = "text-unidecode"
-version = "1.3"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ab/e2/e9a00f0ccb71718418230718b3d900e71a5d16e701a3dae079a21e9cd8f8/text-unidecode-1.3.tar.gz", hash = "sha256:bad6603bb14d279193107714b288be206cac565dfa49aa5b105294dd5c4aab93", size = 76885, upload-time = "2019-08-30T21:36:45.405Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a6/a5/c0b6468d3824fe3fde30dbb5e1f687b291608f9473681bbf7dabbf5a87d7/text_unidecode-1.3-py2.py3-none-any.whl", hash = "sha256:1311f10e8b895935241623731c2ba64f4c455287888b18189350b67134a822e8", size = 78154, upload-time = "2019-08-30T21:37:03.543Z" },
 ]
 
 [[package]]

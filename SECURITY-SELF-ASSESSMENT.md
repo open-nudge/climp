@@ -5,7 +5,7 @@ SPDX-FileContributor: szymonmaszke <github@maszke.co>
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Security self-assessment of opentemplate
+# Security self-assessment of climp
 
 Source: https://tag-security.cncf.io/community/assessments/guide/self-assessment/
 
@@ -14,9 +14,9 @@ Source: https://tag-security.cncf.io/community/assessments/guide/self-assessment
 - [Metadata](#metadata)
     - [Security links](#security-links)
 - [Overview](#overview)
+    - [Background](#background)
     - [Actors](#actors)
     - [Actions](#actions)
-    - [Background](#background)
     - [Goals](#goals)
     - [Non-goals](#non-goals)
 - [Self-assessment use](#self-assessment-use)
@@ -35,33 +35,32 @@ Source: https://tag-security.cncf.io/community/assessments/guide/self-assessment
 
 <!-- pyml disable-num-lines 21 line-length-->
 
-| Category          | Resource                                                                                                   |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| Assessment Stage  | Complete                                                                                                   |
-| Creator           | open-nudge                                                                                                 |
-| Software          | [https://github.com/open-nudge/opentemplate](https://github.com/open-nudge/opentemplate)                   |
-| Website           | [https://open-nudge.github.io/opentemplate](https://open-nudge.github.io/opentemplate)                     |
-| Security Provider | Yes                                                                                                        |
-| Languages         | Python                                                                                                     |
-| SBOM              | [https://github.com/open-nudge/opentemplate/releases](https://github.com/open-nudge/opentemplate/releases) |
+| Category          | Resource                                                                                     |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| Assessment Stage  | Incomplete                                                                                   |
+| Creator           | open-nudge                                                                                   |
+| Software          | [https://github.com/open-nudge/climp](https://github.com/open-nudge/climp)                   |
+| Website           | [https://open-nudge.github.io/climp](https://open-nudge.github.io/climp)                     |
+| Security Provider | No                                                                                           |
+| Languages         | Python                                                                                       |
+| SBOM              | [https://github.com/open-nudge/climp/releases](https://github.com/open-nudge/climp/releases) |
 
 ### Security links
 
-| Category          | Resource                                                                                                                                                 |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Security File     | [https://github.com/open-nudge/opentemplate/blob/main/SECURITY.md](https://github.com/open-nudge/opentemplate/blob/main/SECURITY.md)                     |
-| Security Insights | [https://github.com/open-nudge/opentemplate/blob/main/SECURITY-INSIGHTS.yml](https://github.com/open-nudge/opentemplate/blob/main/SECURITY-INSIGHTS.yml) |
-| Dependencies      | [https://github.com/open-nudge/opentemplate/blob/main/pyproject.toml](https://github.com/open-nudge/opentemplate/blob/main/pyproject.toml)               |
-| Release Artifacts | [https://github.com/open-nudge/opentemplate/releases](https://github.com/open-nudge/opentemplate/releases)                                               |
+| Category          | Resource                                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Security File     | [https://github.com/open-nudge/climp/blob/main/SECURITY.md](https://github.com/open-nudge/climp/blob/main/SECURITY.md)                     |
+| Security Insights | [https://github.com/open-nudge/climp/blob/main/SECURITY-INSIGHTS.yml](https://github.com/open-nudge/climp/blob/main/SECURITY-INSIGHTS.yml) |
+| Dependencies      | [https://github.com/open-nudge/climp/blob/main/pyproject.toml](https://github.com/open-nudge/climp/blob/main/pyproject.toml)               |
+| Release Artifacts | [https://github.com/open-nudge/climp/releases](https://github.com/open-nudge/climp/releases)                                               |
 
 ## Overview
 
-All-in-one Python template. One click. Everything included.
+Create Python CLI subcommands and MCP tools from a single function.
 
 ### Background
 
-This project is a base for Python projects with developer workflows,
-security posture and recommended settings.
+TBD
 
 ### Actors
 
@@ -70,43 +69,16 @@ security posture and recommended settings.
 
 ### Actions
 
-- [OSSF Scorecard](https://github.com/ossf/scorecard)
-- [Security file](./SECURITY.md)
-- [Security Insights Specification](https://github.com/open-nudge/opentemplate/blob/main/SECURITY-INSIGHTS.yml)
-    as defined in the [Security Insights specification](https://github.com/ossf/security-insights-spec)
-- [Security Self Assessment](SECURITY-SELF-ASSESSMENT.md)
-- [Security Dependencies Policy](SECURITY-DEPENDENCY.md)
-- [Software Bills Of Material (SBOMs)](https://github.com/open-nudge/opentemplate/releases)
-    scanned by [Trivy](https://github.com/aquasecurity/trivy)
-    (Python vulnerabilities and licenses)
-- [GitHub artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations)
-    (Sigstore-backed) of distributions, SBOMs and Static Analysis Results
-    Interchange Format (SARIF) files. The release workflow checks each file
-    against the workflow that produced it before it attaches the file to the
-    [release](https://github.com/open-nudge/opentemplate/releases)
-- Static analysis and vulnerability scanning in CI, before every release
-    and weekly, with results uploaded to the GitHub Security tab:
-    - [CodeQL](https://codeql.github.com/) (GitHub Actions workflows)
-    - [zizmor](https://github.com/zizmorcore/zizmor) (GitHub Actions workflows)
-    - [Semgrep](https://github.com/semgrep/semgrep)
-    - [uv audit](https://docs.astral.sh/uv/) (dependencies)
-    - [GuardDog](https://github.com/DataDog/guarddog)
-        (malicious runtime dependencies and actions)
-- Rulesets that protect the `main` branch with required status checks
-- GitHub Actions workflows with minimal permissions
-    (write permissions only in dedicated upload and attestation jobs)
-- GitHub Actions workflows hardened with [Harden Runner](https://github.com/step-security/harden-runner)
-- [Prek hooks](https://prek.j178.dev/) for local code quality
-    and security verification
+- Core security features come from
+    [opentemplate](https://github.com/open-nudge/opentemplate) [](templateskip)
 
 ### Goals
 
-Offer a high-quality, secure project template free of charge.
+TBD
 
 ### Non-goals
 
-Full security automation for any Python project
-(for example, web projects that use cloud services).
+TBD
 
 ## Self-assessment use
 
@@ -124,9 +96,9 @@ __Extend it with project-specific security information.__
 
 <!-- pyml disable-num-lines 5 line-length-->
 
-| Component | Applicability | Description of Importance                                                                                                                                                                                                                |
-| --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| template  | Critical      | Base GitHub template of the repository by `opennudge`. Sets up the initial security posture (pipelines, prek, practices and hardening). See [`open-nudge/opentemplate`](https://github.com/open-nudge/opentemplate) for more information |
+| Component | Applicability | Description of Importance                                                                                                                                                                                                                                 |
+| --------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| template  | Critical      | Base GitHub template of the repository by `opennudge`. Sets up the initial security posture (pipelines, prek, practices and hardening). See [`open-nudge/opentemplate`](https://github.com/open-nudge/opentemplate) [](templateskip) for more information |
 
 ## Project compliance
 
@@ -153,7 +125,8 @@ You can reach out to us through
 [Private Security Reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)
 or through:
 
-- means of communication provided by the [open-nudge GitHub organization](https://github.com/open-nudge)
+- means of communication provided on the
+    [account page](https://github.com/open-nudge)
 - an issue in the repository (somebody will get back to you)
 
 ### Ecosystem
@@ -162,22 +135,21 @@ This project is a part of the Python ecosystem.
 
 ## Security issue resolution
 
-The [`open-nudge/opentemplate`](https://github.com/open-nudge/opentemplate)
+The [`open-nudge/climp`](https://github.com/open-nudge/climp)
 security policy is in the
-[`SECURITY.md`](https://github.com/open-nudge/opentemplate/blob/main/SECURITY.md)
+[`SECURITY.md`](https://github.com/open-nudge/climp/blob/main/SECURITY.md)
 file.
 
 ### Responsible disclosure practice
 
-The [`open-nudge/opentemplate`](https://github.com/open-nudge/opentemplate)
+The [`open-nudge/climp`](https://github.com/open-nudge/climp)
 accepts vulnerability reports as outlined in the security policy defined in
-[`SECURITY.md`](https://github.com/open-nudge/opentemplate/blob/main/SECURITY.md#reporting-a-vulnerability)
+[`SECURITY.md`](https://github.com/open-nudge/climp/blob/main/SECURITY.md#reporting-a-vulnerability)
 file.
 
 ### Incident response
 
-Project maintainers will respond to security incidents privately
-on a case-by-case basis.
+TBD
 
 ## Appendix
 

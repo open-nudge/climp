@@ -19,7 +19,7 @@ max_cache_age = "1d"
 # and documentation entries to validate all links
 exclude = [
   # Repository and documentation, unreachable before the first release
-  '^https://github\.com/open-nudge/opentemplate',
+  '^https://github\.com/open-nudge/climp',
   '^https://open-nudge\.github\.io',
   # Placeholders handled by template setup (template-setup/rename.sh)
   'templateskip$',

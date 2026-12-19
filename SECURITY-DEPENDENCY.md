@@ -9,23 +9,23 @@ SPDX-License-Identifier: Apache-2.0
 
 ## Purpose
 
-This policy describes how `opentemplate` maintainers
+This policy describes how `climp` maintainers
 consume third-party packages.
 
 ## Scope
 
-This policy applies to all `opentemplate` maintainers
-and all third-party packages used in the `opentemplate`
+This policy applies to all `climp` maintainers
+and all third-party packages used in the `climp`
 project.
 
 ## Policy
 
-`opentemplate` contributors must follow these guidelines
+`climp` contributors must follow these guidelines
 when they use third-party packages:
 
 ### General
 
-- Do not use third-party packages that `opentemplate` does not need.
+- Do not use third-party packages that `climp` does not need.
 - Use maintained third-party packages with a reasonably good reputation.
 - Prefer small, single-purpose packages over large, complex ones.
 - Write small features in the project rather than pull in a third-party
@@ -55,11 +55,11 @@ when they use third-party packages:
 
 ## Procedure
 
-To add a new third-party package to `opentemplate`,
+To add a new third-party package to `climp`,
 contributors must follow these steps:
 
 1. Is the package necessary for the functionality
-    of `opentemplate`?
+    of `climp`?
 1. How stable is the package? Is it a pre-release version (`0.x.y`) or a stable
     version (`1.x.y` or later)?
 1. Research the package. Is it well-maintained? Does it have a good reputation?
@@ -83,26 +83,26 @@ Resolve them as follows:
 
 <!-- pyml disable-num-lines 7 line-length-->
 
-| Situation                        | Action                                                                |
-| -------------------------------- | --------------------------------------------------------------------- |
-| Fix released                     | Merge the Dependabot security update (or `uv lock --upgrade-package`) |
-| Fix capped by a dependency       | Bump or replace the dependency                                        |
-| No fix released                  | `ignore-until-fixed` in `[tool.uv.audit]` with a reason               |
-| Not applicable to `opentemplate` | `ignore` in `[tool.uv.audit]` with a reason                           |
+| Situation                  | Action                                                                |
+| -------------------------- | --------------------------------------------------------------------- |
+| Fix released               | Merge the Dependabot security update (or `uv lock --upgrade-package`) |
+| Fix capped by a dependency | Bump or replace the dependency                                        |
+| No fix released            | `ignore-until-fixed` in `[tool.uv.audit]` with a reason               |
+| Not applicable to `climp`  | `ignore` in `[tool.uv.audit]` with a reason                           |
 
 ## Archived or deprecated packages
 
-When a third-party package reaches end of life, the `opentemplate`
+When a third-party package reaches end of life, the `climp`
 maintainers must replace it with a suitable alternative.
 
 ## Enforcement
 
-The `opentemplate` maintainers enforce this policy: they review each
+The `climp` maintainers enforce this policy: they review each
 other's code changes to make sure the changes follow it.
 
 ## Exceptions
 
-The `opentemplate` maintainers and leaders can grant exceptions
+The `climp` maintainers and leaders can grant exceptions
 to this policy on a case-by-case basis.
 
 ## Credits

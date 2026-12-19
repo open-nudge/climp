@@ -13,9 +13,9 @@ requires = [
 ]
 
 [project]
-name = "opentemplate"
+name = "climp"
 
-description = "All-in-one Python template. One click. Everything included."
+description = "Create Python CLI subcommands and MCP tools from a single function."
 readme = "README.md"
 
 license = "Apache-2.0"
@@ -66,11 +66,11 @@ classifiers = [
 dependencies = []
 dynamic = [ "version" ]
 
-urls.Changelog = "https://github.com/open-nudge/opentemplate/blob/main/CHANGELOG.md"
-urls.Documentation = "https://open-nudge.github.io/opentemplate"
-urls.Homepage = "https://open-nudge.github.io/opentemplate"
-urls.Issues = "https://github.com/open-nudge/opentemplate/issues"
-urls.Repository = "https://github.com/open-nudge/opentemplate"
+urls.Changelog = "https://github.com/open-nudge/climp/blob/main/CHANGELOG.md"
+urls.Documentation = "https://open-nudge.github.io/climp"
+urls.Homepage = "https://open-nudge.github.io/climp"
+urls.Issues = "https://github.com/open-nudge/climp/issues"
+urls.Repository = "https://github.com/open-nudge/climp"
 
 [dependency-groups]
 dev-tests = [
@@ -190,13 +190,6 @@ dev-agents = [
   "library-skills>=0.0.21",
 ]
 
-# templatedelete-start
-# Installed from uv.lock by template-setup.yml
-# Block removed during template setup (template-setup/delete-blocks.sh)
-dev-template-setup = [
-  "cookiecutter>=2",
-]
-# templatedelete-end
 
 dev-build = [
   "hatchling>=1",
@@ -464,12 +457,12 @@ source = [
   "tests",
 ]
 source_pkgs = [
-  "opentemplate",
+  "climp",
 ]
 [tool.coverage.paths]
 source = [
-  "src/opentemplate",
-  "**/opentemplate",
+  "src/climp",
+  "**/climp",
 ]
 
 [tool.coverage.report]
@@ -757,9 +750,9 @@ executor.type = "simple"
 ###############################################################################
 
 # SEED (random in CI, see reproducibility-setup action) seeds all randomness
-# ./ makes --pyargs treat tests and docs as paths, opentemplate is the installed package
+# ./ makes --pyargs treat tests and docs as paths, climp is the installed package
 tests-coverage = { sequence = [
-  { cmd = "python -X dev -m coverage run -m pytest -vv -x --pretty --doctest-modules --pyargs ${paths:-./tests ./docs opentemplate}" },
+  { cmd = "python -X dev -m coverage run -m pytest -vv -x --pretty --doctest-modules --pyargs ${paths:-./tests ./docs climp}" },
   { cmd = "coverage report" },
 ], args = [
   { name = "paths", positional = true, multiple = true },
@@ -859,7 +852,7 @@ check-typing = { sequence = [
 # flag is not in [tool.pyrefly] so mutmut type checks mutated src
 typing-installed = { shell = """
   pyrefly check --disable-search-path-heuristics tests docs/scripts \
-    "$(python -P -c 'import opentemplate; print(opentemplate.__path__[0])')"
+    "$(python -P -c 'import climp; print(climp.__path__[0])')"
 """ }
 
 check-shell = { sequence = [
@@ -911,7 +904,7 @@ check-prek-hooks = { shell = """
 ] }
 
 # Scripts below are (mostly) separated from prek-hooks to group them semantically
-# This approach allows opentemplate to run prek checks directly
+# This approach allows climp to run prek checks directly
 
 # See definitions and specification here:
 # https://github.com/prek/prek-hooks/blob/main/.prek-hooks.yaml

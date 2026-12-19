@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from importlib.metadata import version as _version
 
-__version__ = _version("opentemplate")
-"""Current opentemplate version."""
+__version__ = _version("climp")
+"""Current climp version."""
 
 __all__: list[str] = [
     "__version__",

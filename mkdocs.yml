@@ -7,15 +7,15 @@
 # enq: automatically generated description might be too long for yamllint
 # yamllint disable rule:line-length
 site_name: >-
-  opentemplate
+  climp
 site_description: >-
-  All-in-one Python template. One click. Everything included.
+  Create Python CLI subcommands and MCP tools from a single function.
 site_url: >-
-  https://open-nudge.github.io/opentemplate/
+  https://open-nudge.github.io/climp/
 repo_url: >-
-  https://github.com/open-nudge/opentemplate
+  https://github.com/open-nudge/climp
 repo_name: >-
-  open-nudge/opentemplate
+  open-nudge/climp
 # yamllint enable rule:line-length
 
 exclude_docs: |

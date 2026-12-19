@@ -34,18 +34,18 @@ Some of the security measures undertaken in this project include:
 
 - [OSSF Scorecard](https://github.com/ossf/scorecard)
 - [Security file](./SECURITY.md)
-- [Security Insights Specification](https://github.com/open-nudge/opentemplate/blob/main/SECURITY-INSIGHTS.yml)
+- [Security Insights Specification](https://github.com/open-nudge/climp/blob/main/SECURITY-INSIGHTS.yml)
     as defined in the [Security Insights specification](https://github.com/ossf/security-insights-spec)
 - [Security Self Assessment](SECURITY-SELF-ASSESSMENT.md)
 - [Security Dependencies Policy](SECURITY-DEPENDENCY.md)
-- [Software Bills Of Material (SBOMs)](https://github.com/open-nudge/opentemplate/releases)
+- [Software Bills Of Material (SBOMs)](https://github.com/open-nudge/climp/releases)
     scanned by [Trivy](https://github.com/aquasecurity/trivy)
     (Python vulnerabilities and licenses)
 - [GitHub artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations)
     (Sigstore-backed) of distributions, SBOMs and Static Analysis Results
     Interchange Format (SARIF) files. The release workflow checks each file
     against the workflow that produced it before it attaches the file to the
-    [release](https://github.com/open-nudge/opentemplate/releases)
+    [release](https://github.com/open-nudge/climp/releases)
 - Static analysis and vulnerability scanning in CI, before every release
     and weekly, with results uploaded to the GitHub Security tab:
     - [CodeQL](https://codeql.github.com/) (GitHub Actions workflows)

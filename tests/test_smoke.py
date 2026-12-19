@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from importlib import resources
 
-import opentemplate
+import climp
 
 # enq: pytest requires the test_ prefix, which pynudger counts as a shared word
 # noqa-file: PYNUDGER43
@@ -19,9 +19,9 @@ def test_version() -> None:
     """Smoke test package version."""
     # nosemgrep
     # enq: this assertion verifies the public version API directly
-    assert opentemplate.__version__ != ""  # noqa: PYNUDGER29
+    assert climp.__version__ != ""  # noqa: PYNUDGER29
 
 
 def test_typed() -> None:
     """Installed package ships the py.typed marker (PEP 561)."""
-    assert (resources.files(opentemplate) / "py.typed").is_file()
+    assert (resources.files(climp) / "py.typed").is_file()

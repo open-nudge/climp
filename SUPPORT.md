@@ -31,10 +31,10 @@ in this repository, report it directly to the project maintainers:
 For project support, check these resources:
 
 - To learn how to use this project, see the
-    [__documentation__](https://open-nudge.github.io/opentemplate).
+    [__documentation__](https://open-nudge.github.io/climp).
 - To discuss the project, join the
-    [__discussions__](https://github.com/open-nudge/opentemplate/discussions)
+    [__discussions__](https://github.com/open-nudge/climp/discussions)
     and follow the category template.
 - To report a bug or ask for a feature,
-    [__open an issue__](https://github.com/open-nudge/opentemplate/issues)
+    [__open an issue__](https://github.com/open-nudge/climp/issues)
     and follow the issue template.
