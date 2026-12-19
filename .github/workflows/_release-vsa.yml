@@ -64,7 +64,7 @@ jobs:
       - name: "Get distributions"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/dist-download"
+        uses: "open-nudge/opentemplate/.github/actions/dist-download@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           digests: "${{ inputs.digests }}"
       # The policy the VSA attests to (referenced in its predicate)
@@ -72,7 +72,7 @@ jobs:
         id: "provenance"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/attestation-verify"
+        uses: "open-nudge/opentemplate/.github/actions/attestation-verify@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           directory: "dist"
           verify: "${{ env.ATTESTED }}"

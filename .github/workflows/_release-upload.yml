@@ -94,14 +94,14 @@ jobs:
         id: "docs"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/digests"
+        uses: "open-nudge/opentemplate/.github/actions/digests@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           directory: "${{ runner.temp }}/unattested"
           paths: "site-${{ github.sha }}.tar"
       - name: "Verify distributions"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/digests-verify"
+        uses: "open-nudge/opentemplate/.github/actions/digests-verify@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           digests: "${{ inputs.digests }}"
           directory: "${{ runner.temp }}/assets"
@@ -111,7 +111,7 @@ jobs:
       - name: "Verify attestations"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/attestation-verify"
+        uses: "open-nudge/opentemplate/.github/actions/attestation-verify@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           directory: "${{ runner.temp }}/assets"
           verify: "${{ env.ATTESTED }}"
@@ -178,7 +178,7 @@ jobs:
       - name: "Update documentation"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/pages-update"
+        uses: "open-nudge/opentemplate/.github/actions/pages-update@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           archive: "${{ runner.temp }}/unattested/site-${{ github.sha }}.tar"
           version: "${{ inputs.version }}"
@@ -186,7 +186,7 @@ jobs:
         id: "draft"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/digests"
+        uses: "open-nudge/opentemplate/.github/actions/digests@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           directory: "${{ runner.temp }}/assets"
           paths: "*"

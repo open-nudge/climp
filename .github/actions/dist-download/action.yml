@@ -28,7 +28,7 @@ runs:
     - name: "Verify distributions"
       # enq: globalize.sh expands this to repository path and commit SHA
       # yamllint disable-line rule:line-length
-      uses: "$/.github/actions/digests-verify"
+      uses: "open-nudge/opentemplate/.github/actions/digests-verify@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
       with:
         digests: "${{ inputs.digests }}"
         directory: "dist"

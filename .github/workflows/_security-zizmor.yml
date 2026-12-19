@@ -69,7 +69,7 @@ jobs:
       - name: "Setup template security tools"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/setup-release"
+        uses: "open-nudge/opentemplate/.github/actions/setup-release@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           group: "dev-security"
       # Same audits as the GitHub check (check-github in pyproject.toml),
@@ -90,7 +90,7 @@ jobs:
           !cancelled()
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/sarif-upload"
+        uses: "open-nudge/opentemplate/.github/actions/sarif-upload@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           name: "${{ inputs.name }}"
           file: "${{ env.FILE }}"

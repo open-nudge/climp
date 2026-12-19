@@ -102,7 +102,7 @@ jobs:
       - name: "Setup git"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/git-setup"
+        uses: "open-nudge/opentemplate/.github/actions/git-setup@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
       - name: "Globalize workflows"
         run: "bash .github/reusability/globalize.sh"
       - name: "Commit and push changes"
@@ -362,7 +362,7 @@ jobs:
       id-token: "write" # Needed for GitHub OIDC token if publish_results
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-scorecard.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-scorecard.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       sarif: true
 ...

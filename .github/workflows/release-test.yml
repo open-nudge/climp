@@ -51,7 +51,7 @@ jobs:
       pull-requests: "read" # Needed to read PR metadata during changelog gen
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       upload-sarif: false
 ...

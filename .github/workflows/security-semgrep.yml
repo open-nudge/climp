@@ -35,7 +35,7 @@ jobs:
     name: "Security Semgrep"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-semgrep.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-semgrep.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "semgrep"
 
@@ -53,7 +53,7 @@ jobs:
       security-events: "write" # Needed to upload SARIF file to tab
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-upload.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-upload.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "semgrep"
       category: "/tool:semgrep/scope:repository/language:all"

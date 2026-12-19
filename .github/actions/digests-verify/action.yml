@@ -62,7 +62,7 @@ runs:
       id: "actual"
       # enq: globalize.sh expands this to repository path and commit SHA
       # yamllint disable-line rule:line-length
-      uses: "$/.github/actions/digests"
+      uses: "open-nudge/opentemplate/.github/actions/digests@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
       with:
         directory: "${{ inputs.directory }}"
         paths: "*"

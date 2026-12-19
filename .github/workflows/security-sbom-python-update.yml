@@ -24,7 +24,7 @@ jobs:
       contents: "read"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_latest-release-sha.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_latest-release-sha.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
 
   security-sbom-python-update:
     name: "Security SBOM Python Update (${{ matrix.target.name }})"
@@ -57,7 +57,7 @@ jobs:
       artifact-metadata: "write" # Needed to create artifact metadata
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-sbom-python.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-sbom-python.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       ref: "${{ matrix.target.ref }}"
       tag: "${{ matrix.target.tag }}"

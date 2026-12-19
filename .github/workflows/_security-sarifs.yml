@@ -54,7 +54,7 @@ jobs:
     name: "Sarif uv audit"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-uv-audit.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-uv-audit.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "security-uv-audit-${{ inputs.tag || github.sha }}"
       ref: "${{ inputs.ref }}"
@@ -65,7 +65,7 @@ jobs:
     name: "Sarif Semgrep"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-semgrep.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-semgrep.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "security-semgrep-${{ inputs.tag || github.sha }}"
       ref: "${{ inputs.ref }}"
@@ -76,7 +76,7 @@ jobs:
     name: "Sarif zizmor"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-zizmor.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-zizmor.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "security-zizmor-${{ inputs.tag || github.sha }}"
       ref: "${{ inputs.ref }}"
@@ -88,7 +88,7 @@ jobs:
     name: "Sarif GuardDog Core"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-guarddog.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-guarddog.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       target: "python"
       groups: "--no-default-groups"
@@ -101,7 +101,7 @@ jobs:
     name: "Sarif GuardDog Extras"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-guarddog.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-guarddog.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       target: "python"
       groups: "--no-default-groups --all-extras"
@@ -114,7 +114,7 @@ jobs:
     name: "Sarif GuardDog Actions"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-guarddog.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-guarddog.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       target: "actions"
       name: "security-guarddog-actions-${{ inputs.tag || github.sha }}"
@@ -128,7 +128,7 @@ jobs:
     name: "Sarif CodeQL"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-codeql.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-codeql.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "security-codeql-${{ inputs.tag || github.sha }}"
       ref: "${{ inputs.ref }}"
@@ -179,7 +179,7 @@ jobs:
       security-events: "write" # Needed to upload SARIF file to tab
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-upload.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-upload.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "security-${{ matrix.tool.name }}-${{ inputs.tag || github.sha }}"
       category: "${{ matrix.tool.category }}"

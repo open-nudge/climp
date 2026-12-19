@@ -73,7 +73,7 @@ jobs:
       - name: "Upload SARIF file"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/sarif-upload"
+        uses: "open-nudge/opentemplate/.github/actions/sarif-upload@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           file: "${{ inputs.name }}.sarif"
           sarif: "true"

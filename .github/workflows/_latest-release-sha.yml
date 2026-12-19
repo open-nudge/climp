@@ -59,7 +59,7 @@ jobs:
         id: "latest-release"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/release-ref"
+        uses: "open-nudge/opentemplate/.github/actions/release-ref@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           token: "${{ secrets.GITHUB_TOKEN }}"
 ...

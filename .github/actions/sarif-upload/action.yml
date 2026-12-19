@@ -64,7 +64,7 @@ runs:
         inputs.name != ''
       # enq: globalize.sh expands this to repository path and commit SHA
       # yamllint disable-line rule:line-length
-      uses: "$/.github/actions/digests"
+      uses: "open-nudge/opentemplate/.github/actions/digests@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
       with:
         paths: "${{ inputs.file }}"
     # In the scanner job only (not in the Security tab upload),
@@ -74,7 +74,7 @@ runs:
         inputs.sarif != 'true'
       # enq: globalize.sh expands this to repository path and commit SHA
       # yamllint disable-line rule:line-length
-      uses: "$/.github/actions/sarif-summary"
+      uses: "open-nudge/opentemplate/.github/actions/sarif-summary@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
       with:
         file: "${{ inputs.file }}"
     - name: "Upload SARIF file to GitHub Advanced Security Dashboard"

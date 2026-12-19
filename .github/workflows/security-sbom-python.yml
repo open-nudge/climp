@@ -35,7 +35,7 @@ jobs:
     name: "Security SBOM Python"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-sbom-python.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-sbom-python.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
 
   # Single required check, as matrix check names change with Python versions.
   security-sbom-python-check:

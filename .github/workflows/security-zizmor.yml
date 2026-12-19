@@ -33,7 +33,7 @@ jobs:
     name: "Security zizmor"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-zizmor.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-zizmor.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "zizmor"
 
@@ -49,7 +49,7 @@ jobs:
       security-events: "write" # Needed to upload SARIF file to tab
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_security-upload.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_security-upload.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       name: "zizmor"
       category: "/tool:zizmor/scope:workflows/language:actions"

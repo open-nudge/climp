@@ -60,7 +60,7 @@ jobs:
         id: "version"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/release-version"
+        uses: "open-nudge/opentemplate/.github/actions/release-version@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
 
   sboms:
     name: "SBOMs"
@@ -75,7 +75,7 @@ jobs:
       contents: "read"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release-sboms.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release-sboms.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       upload-sarif: "${{ inputs.upload-sarif }}"
       digests: "${{ needs.package-create.outputs.digests }}"
@@ -91,7 +91,7 @@ jobs:
       artifact-metadata: "write" # Needed to create artifact metadata
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release-sarifs.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release-sarifs.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       upload-sarif: "${{ inputs.upload-sarif }}"
 
@@ -101,7 +101,7 @@ jobs:
       contents: "read"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_tests.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_tests.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
 
   docs:
     name: "Docs"
@@ -111,7 +111,7 @@ jobs:
       contents: "read"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release-docs.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release-docs.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       version: "${{ needs.version.outputs.version }}"
 
@@ -125,7 +125,7 @@ jobs:
       artifact-metadata: "write" # Needed to create artifact metadata
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release-build.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release-build.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
 
   changelog:
     name: "Changelog"
@@ -140,7 +140,7 @@ jobs:
       pull-requests: "read" # Needed to read PR metadata during changelog gen
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release-changelog.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release-changelog.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       package-name: "${{ needs.package-create.outputs.package-name }}"
       package-version: "${{ needs.package-create.outputs.package-version }}"
@@ -156,7 +156,7 @@ jobs:
       artifact-metadata: "write" # Needed to create artifact metadata
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release-vsa.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release-vsa.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       digests: "${{ needs.package-create.outputs.digests }}"
       package-name: "${{ needs.package-create.outputs.package-name }}"
@@ -175,7 +175,7 @@ jobs:
       attestations: "read" # Needed to verify release assets
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release-upload.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release-upload.yml@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
     with:
       digests: "${{ needs.package-create.outputs.digests }}"
       tag: "${{ needs.version.outputs.tag }}"

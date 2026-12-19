@@ -104,7 +104,7 @@ jobs:
       - name: "Build distributions"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/dist-build"
+        uses: "open-nudge/opentemplate/.github/actions/dist-build@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
       - name: "Get package metadata"
         id: "metadata"
         run: |
@@ -115,7 +115,7 @@ jobs:
         id: "digests"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/digests"
+        uses: "open-nudge/opentemplate/.github/actions/digests@499912d88ab6d2fdad75ec465d6864cdcb212d3f" # v1.2.4
         with:
           paths: "dist/*"
       - name: "Upload distributions"
