@@ -4,3 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Place Trove classifiers below.
+
+Environment :: Console
+Topic :: Scientific/Engineering :: Artificial Intelligence
+Topic :: Software Development :: User Interfaces

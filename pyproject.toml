@@ -17,6 +17,18 @@ name = "climp"
 
 description = "Create Python CLI subcommands and MCP tools from a single function."
 readme = "README.md"
+keywords = [
+  "cli",
+  "mcp",
+  "model-context-protocol",
+  "typer",
+  "argparse",
+  "fastmcp",
+  "rich",
+  "docstring",
+  "agents",
+  "tools",
+]
 
 license = "Apache-2.0"
 maintainers = [
@@ -41,6 +53,7 @@ requires-python = ">=3.13"
 # Full list of classifiers: https://pypi.org/classifiers/
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
   "Intended Audience :: Developers",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
@@ -59,11 +72,28 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
   # [[[end]]] (sum: Z4mtja39mg)
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Software Development :: Libraries",
   "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Software Development :: User Interfaces",
   "Typing :: Typed",
 ]
-dependencies = []
+dependencies = [
+  "griffelib>=2.4",
+]
+optional-dependencies.fastmcp = [
+  "fastmcp>=4.2",
+]
+optional-dependencies.rich = [
+  "rich>=13",
+]
+optional-dependencies.typer = [
+  "typer>=0.29",
+]
+optional-dependencies.all = [
+  "fastmcp>=4.2",
+  "typer>=0.29",
+]
 dynamic = [ "version" ]
 
 urls.Changelog = "https://github.com/open-nudge/climp/blob/main/CHANGELOG.md"
@@ -530,6 +560,7 @@ testpaths = [
 ]
 norecursedirs = [
   ".git",
+  ".hypothesis",
   ".pytest_cache",
   ".venv",
   ".venvs",
