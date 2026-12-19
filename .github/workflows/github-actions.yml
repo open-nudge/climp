@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+name: "GitHub Actions"
+
+on:
+  pull_request:
+    branches:
+      - "main"
+    paths:
+      - ".github/actions/*/action.yml"
+      - ".github/workflows/github-actions.yml"
+      - ".github/workflows/_github-actions.yml"
+      - ".github/workflows/_run-check.yml"
+      - ".github/workflows/_run.yml"
+  merge_group:
+    types:
+      - "checks_requested"
+
+# enq: the only way to set permissions to none in GH Actions
+permissions: {} # yamllint disable-line rule:braces
+
+cache-mode: "read"
+
+jobs:
+  github-actions:
+    name: "GitHub Actions"
+    permissions:
+      contents: "read"
+    # enq: globalize.sh expands this to repository path and commit SHA
+    # yamllint disable-line rule:line-length
+    uses: "$/.github/workflows/_github-actions.yml"
+...

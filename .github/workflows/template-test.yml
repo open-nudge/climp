@@ -1,0 +1,152 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+name: "Template Test"
+
+on:
+  pull_request:
+    branches:
+      - "main"
+  merge_group:
+    types:
+      - "checks_requested"
+  workflow_dispatch:
+
+# enq: the only way to set permissions to none in GH Actions
+permissions: {} # yamllint disable-line rule:braces
+
+cache-mode: "read"
+
+concurrency:
+  group: >
+    ${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  template-test:
+    timeout-minutes: 30
+    name: "Template Test"
+    permissions:
+      contents: "read"
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Harden Runner"
+        uses: "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c" # v2.23.0
+        with:
+          disable-sudo-and-containers: true
+          egress-policy: "block"
+          allowed-endpoints: >
+            *.actions.githubusercontent.com:443
+            codeload.github.com:443
+            results-receiver.actions.githubusercontent.com:443
+            *.blob.core.windows.net:443
+            api.github.com:443
+            coverage.readthedocs.io:443
+            docs.github.com:443
+            docs.pytest.org:443
+            editorconfig.org:443
+            files.pythonhosted.org:443
+            git-cliff.org:443
+            github.blog:443
+            github.com:443
+            go.dev:443
+            dl.google.com:443
+            grafana.com:443
+            guides.github.com:443
+            hypothesis.readthedocs.io:443
+            img.shields.io:443
+            nox.thea.codes:443
+            objects.githubusercontent.com:443
+            opennudge.com:443
+            opensource.org:443
+            openssf.org:443
+            osv.dev:443
+            releases.astral.sh:443
+            peps.python.org:443
+            pre-commit.com:443
+            prek.j178.dev:443
+            proxy.golang.org:443
+            pypi.org:443
+            raw.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            reuse.readthedocs.io:443
+            scientific-python.org:443
+            scorecard.dev:443
+            semgrep.dev:443
+            semver.org:443
+            slsa.dev:443
+            snyk.io:443
+            spdx.dev:443
+            storage.googleapis.com:443
+            sum.golang.org:443
+            tag-security.cncf.io:443
+            tox.wiki:443
+            www.bestpractices.dev:443
+            www.cisa.gov:443
+            www.conventionalcommits.org:443
+            www.jit.io:443
+            www.mkdocs.org:443
+      - name: "Checkout repository"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          persist-credentials: false
+      - name: "Setup git credentials"
+        # enq: globalize.sh expands this to repository path and commit SHA
+        # yamllint disable-line rule:line-length
+        uses: "$/.github/actions/git-setup"
+      - name: "Setup template"
+        # enq: globalize.sh expands this to repository path and commit SHA
+        # yamllint disable-line rule:line-length
+        uses: "$/.github/actions/template-setup"
+        with:
+          template-repository: "opentemplate"
+          repository: "template_test"
+          template-owner: "open-nudge"
+          owner: "open-nudge"
+          template-description: >-
+            All-in-one Python template. One click. Everything included.
+          description: "Test opentemplate setup"
+      - name: "Setup git credentials"
+        # enq: globalize.sh expands this to repository path and commit SHA
+        # yamllint disable-line rule:line-length
+        uses: "$/.github/actions/git-setup"
+      - name: "Create new branch"
+        run: >
+          git checkout -b template-test
+      # uv is installed by the template setup action
+      - name: "Check outdated packages"
+        run: >
+          uv tree --outdated --depth 1
+      - name: "Setup dev environment"
+        run: >
+          uv run poe setup
+      # Generated repositories pin workflows to the template (see harden.yml)
+      - name: "Globalize workflows"
+        run: >
+          .github/reusability/globalize.sh
+      - name: "Check workflows are pinned to the template"
+        run: >
+          ! grep -rnE 'uses: "[^"]*/\.github/' .github --include='*.yml'
+          | grep -v '"open-nudge/opentemplate/'
+      - name: "Check GitHub Actions"
+        env:
+          # Used by zizmor online audits
+          GH_TOKEN: "${{ github.token }}"
+        run: >
+          uv run poe check-github .
+      - name: "Check markdown"
+        run: >
+          uv run poe check-markdown
+
+  prek-test:
+    name: "prek"
+    permissions:
+      pull-requests: "write" # Needed to create pull request
+      contents: "read"
+    # enq: globalize.sh expands this to repository path and commit SHA
+    # yamllint disable-line rule:line-length
+    uses: "$/.github/workflows/_prek.yml"
+...

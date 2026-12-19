@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+name: "_Docs"
+
+on:
+  workflow_call:
+
+# enq: the only way to set permissions to none in GH Actions
+permissions: {} # yamllint disable-line rule:braces
+
+jobs:
+  _docs:
+    name: "_Docs"
+    permissions:
+      contents: "read"
+    # enq: globalize.sh expands this to repository path and commit SHA
+    # yamllint disable-line rule:line-length
+    uses: "$/.github/workflows/_run.yml"
+    with:
+      command: |
+        uv run poe check-docs
+      group: "docs"
+      core: true
+      fetch-depth: 0
+      sparse-checkout: |
+        **.md
+        **.py
+        mkdocs.yml
+      additional-allowed-endpoints: >
+        fonts.google.com:443
+        fonts.gstatic.com:443
+...

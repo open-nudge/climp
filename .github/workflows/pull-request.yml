@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+name: "Pull Request"
+
+on:
+  # enq: can be used as it's a low-risk action with no custom code execution
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types:
+      - "opened"
+      - "edited"
+      - "synchronize"
+      - "reopened"
+    branches:
+      - "main"
+  merge_group:
+    types:
+      - "checks_requested"
+
+# enq: the only way to set permissions to none in GH Actions
+permissions: {} # yamllint disable-line rule:braces
+
+cache-mode: "read"
+
+concurrency:
+  group: >
+    ${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pull-request:
+    timeout-minutes: 10
+    name: "Pull Request"
+    permissions:
+      pull-requests: "read" # Needed to process pull request data
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Harden Runner"
+        uses: "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c" # v2.23.0
+        with:
+          disable-sudo-and-containers: true
+          egress-policy: "block"
+          allowed-endpoints: |
+            github.com:443
+            *.actions.githubusercontent.com:443
+            codeload.github.com:443
+            results-receiver.actions.githubusercontent.com:443
+            *.blob.core.windows.net:443
+            api.github.com:443
+      - name: "Lint Pull Request"
+        uses: "amannn/action-semantic-pull-request@c5e23b7e584519ee15caa684cf60d056aa9f035f" # v6.1.3
+        with:
+          types: |
+            fix
+            feat
+          requireScope: false
+          disallowScopes: |
+            .+
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+...

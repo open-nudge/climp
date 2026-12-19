@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+name: "JSON5"
+
+on:
+  pull_request:
+    branches:
+      - "main"
+    paths:
+      - "**.json5"
+      - ".github/actions/uv-setup/action.yml"
+      - ".github/workflows/json5.yml"
+      - ".github/workflows/_json5.yml"
+      - ".github/workflows/_run-check.yml"
+      - ".github/workflows/_run.yml"
+  merge_group:
+    types:
+      - "checks_requested"
+
+# enq: the only way to set permissions to none in GH Actions
+permissions: {} # yamllint disable-line rule:braces
+
+cache-mode: "read"
+
+concurrency:
+  group: >
+    ${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  json5:
+    name: "JSON5"
+    permissions:
+      contents: "read"
+    # enq: globalize.sh expands this to repository path and commit SHA
+    # yamllint disable-line rule:line-length
+    uses: "$/.github/workflows/_json5.yml"
+...

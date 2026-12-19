@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+name: "Text"
+
+on:
+  pull_request:
+    branches:
+      - "main"
+    paths-ignore:
+      - "DCO.md"
+      - "docs/DCO.md"
+      - "LICENSE"
+      - "docs/LICENSE.md"
+      - "LICENSES/*"
+  merge_group:
+    types:
+      - "checks_requested"
+
+# enq: the only way to set permissions to none in GH Actions
+permissions: {} # yamllint disable-line rule:braces
+
+cache-mode: "read"
+
+concurrency:
+  group: >
+    ${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  text:
+    name: "Text"
+    permissions:
+      contents: "read"
+    # enq: globalize.sh expands this to repository path and commit SHA
+    # yamllint disable-line rule:line-length
+    uses: "$/.github/workflows/_text.yml"
+...

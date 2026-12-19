@@ -1,0 +1,27 @@
+<!--
+SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+SPDX-FileContributor: szymonmaszke <github@maszke.co>
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+# Details
+
+Learn how parts of `opentemplate` work
+and how to adjust them if needed.
+
+> [!CAUTION]
+> You do not need to read this to use `opentemplate`,
+> but a quick skim can be helpful.
+
+Explore the topics:
+
+- [Security](security.md) – security measures and policies provided by `opentemplate`
+- [Tests](tests.md) – how Python testing works
+- [Python](python.md) – linters and quality checks
+- [Documentation](documentation.md) – docs build and checks
+- [GitHub Actions](github-actions.md) – CI setup and workflows
+- [Legal](legal.md) – licensing and copyright with
+    [REUSE](https://reuse.software/)
+- [Prose](prose.md) – checks for docstrings, Markdown and other prose
+- [Other languages](other-languages.md) – QA for bash, JSON and other files

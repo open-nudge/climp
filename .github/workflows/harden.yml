@@ -1,0 +1,368 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+name: "Harden"
+
+on:
+  workflow_dispatch:
+    inputs:
+      organization:
+        description: "Account/organization plan"
+        type: "choice"
+        options:
+          - "Free"
+          - "Pro/Team"
+          - "Enterprise"
+      contributors:
+        description: "Number of contributors (including you)"
+        type: "choice"
+        default: "1 (solo)"
+        options:
+          - "1 (solo)"
+          - "2"
+          - "3 (or more)"
+        required: true
+      release-reviewers:
+        description: >-
+          PyPI release approvers: whitespace-separated GitHub usernames (e.g. "alice bob").
+          Together with release-teams: at most 6 entries covering at least
+          2 distinct people (if 2 or more contributors)
+        type: "string"
+        default: ""
+        required: false
+      release-teams:
+        description: >-
+          PyPI release approver teams: whitespace-separated organization team slugs (e.g. "core release").
+          Counts toward the 6-entry limit shared with release-reviewers
+        type: "string"
+        default: ""
+        required: false
+
+# enq: the only way to set permissions to none in GH Actions
+permissions: {} # yamllint disable-line rule:braces
+
+cache-mode: "read"
+
+concurrency:
+  group: >
+    ${{ github.workflow_ref }}
+
+jobs:
+  globalize:
+    name: "Globalize workflows"
+    if: >
+      github.ref == 'refs/heads/main'
+      || github.ref == 'refs/heads/master'
+    permissions:
+      contents: "write" # Needed to commit globalized workflow references.
+    timeout-minutes: 30
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Harden Runner"
+        uses: "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c" # v2.23.0
+        with:
+          disable-sudo-and-containers: true
+          egress-policy: "block"
+          allowed-endpoints: >
+            *.actions.githubusercontent.com:443
+            codeload.github.com:443
+            results-receiver.actions.githubusercontent.com:443
+            *.blob.core.windows.net:443
+            api.github.com:443
+            github.com:443
+      - name: "Wait for template setup to finish (guard)"
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        # enq: indentation disabled to aid bash script readability
+        # yamllint disable rule:indentation rule:line-length
+        run: |
+          printf "Waiting for branch 'gh-pages' to exist on GitHub...\n"
+
+          while true; do
+            if gh api "repos/${GITHUB_REPOSITORY}/branches/gh-pages" &>/dev/null; then
+              printf "Branch 'gh-pages' exists!\n"
+              break
+            fi
+
+            sleep 1
+          done
+        # yamllint enable rule:indentation rule:line-length
+      - name: "Checkout latest target branch"
+        # enq: Checkout credentials are required by the following globalization push.
+        # zizmor: ignore[artipacked]
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          # enq: Bootstrap PAT authorizes the commit that globalizes workflow references.
+          token: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+          ref: "${{ github.ref_name }}"
+          persist-credentials: true
+      - name: "Setup git"
+        # enq: globalize.sh expands this to repository path and commit SHA
+        # yamllint disable-line rule:line-length
+        uses: "$/.github/actions/git-setup"
+      - name: "Globalize workflows"
+        run: "bash .github/reusability/globalize.sh"
+      - name: "Commit and push changes"
+        # enq: indentation disabled to aid bash script readability
+        # yamllint disable rule:indentation
+        run: |
+          git add --all .github
+          if ! git diff --cached --quiet; then
+            git commit -s -m "fix: globalize GitHub Actions workflows"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+        # yamllint enable rule:indentation
+  harden:
+    name: "Harden"
+    needs: "globalize"
+    # Run only on main/master branches
+    if: >
+      github.ref == 'refs/heads/main'
+      || github.ref == 'refs/heads/master'
+    permissions:
+      contents: "read"
+      issues: "write" # Needed to close the issue
+    timeout-minutes: 10
+    runs-on: "ubuntu-latest"
+    env:
+      GH_REPO: "${{ github.repository }}"
+    steps:
+      - name: "Harden Runner"
+        uses: "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c" # v2.23.0
+        with:
+          disable-sudo-and-containers: true
+          egress-policy: "block"
+          allowed-endpoints: >
+            *.actions.githubusercontent.com:443
+            codeload.github.com:443
+            results-receiver.actions.githubusercontent.com:443
+            *.blob.core.windows.net:443
+            api.github.com:443
+            github.com:443
+      - name: "Normalize type of account/organization"
+        id: "organization"
+        env:
+          ORGANIZATION: "${{ inputs.organization }}"
+        # enq: indentation disabled to aid bash script readability
+        # yamllint disable rule:indentation
+        run: |
+          case "${ORGANIZATION}" in
+            "Free")
+              echo "type=free" >> "${GITHUB_OUTPUT}"
+              ;;
+            "Pro/Team")
+              echo "type=pro" >> "${GITHUB_OUTPUT}"
+              ;;
+            *)
+              echo "type=enterprise" >> "${GITHUB_OUTPUT}"
+              ;;
+          esac
+        # yamllint enable rule:indentation
+      - name: "Normalize contributors"
+        id: "contributors"
+        env:
+          CONTRIBUTORS: "${{ inputs.contributors }}"
+        # Required pull request approvals (author excluded)
+        # enq: indentation disabled to aid bash script readability
+        # yamllint disable rule:indentation
+        run: |
+          case "${CONTRIBUTORS}" in
+            "1 (solo)")
+              echo "approvals=0" >> "${GITHUB_OUTPUT}"
+              ;;
+            "2")
+              echo "approvals=1" >> "${GITHUB_OUTPUT}"
+              ;;
+            *)
+              echo "approvals=2" >> "${GITHUB_OUTPUT}"
+              ;;
+          esac
+        # yamllint enable rule:indentation
+      - name: "Checkout repository"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          sparse-checkout: |
+            .github/rulesets
+            .github/tools/harden
+            .github/tools/pypi
+          sparse-checkout-cone-mode: false
+          # All blobs in the retried fetch, not lazily during checkout
+          # https://github.com/actions/checkout/issues/2597
+          filter: "blob:limit=1g"
+          persist-credentials: false
+      - name: "Resolve PyPI release approvers"
+        # Check the two-person policy before hardening mutations.
+        # GitHub validates reviewer eligibility and limits when applying the environment.
+        # Two distinct people leave an alternative when self-review is prevented.
+        # Required reviewers in private repositories need Enterprise plan.
+        id: "release-approvers"
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+          RELEASE_REVIEWERS: "${{ inputs.release-reviewers }}"
+          RELEASE_TEAMS: "${{ inputs.release-teams }}"
+          REQUIRE_REVIEWERS: >-
+            ${{ steps.contributors.outputs.approvals != '0'
+            && (github.event.repository.visibility == 'public'
+            || steps.organization.outputs.type == 'enterprise')
+            && 'true' || 'false' }}
+        # enq: indentation disabled to aid bash script readability
+        # yamllint disable rule:indentation
+        run: |
+          body='{}'
+          if [ "${REQUIRE_REVIEWERS}" = "true" ]; then
+            body=$(./.github/tools/pypi/resolve.sh "${RELEASE_REVIEWERS}" "${RELEASE_TEAMS}")
+          elif [ -n "${RELEASE_REVIEWERS}${RELEASE_TEAMS}" ]; then
+            echo "::warning::release reviewers/teams ignored (solo or plan without environment reviewers)"
+          fi
+          echo "body=${body}" >> "${GITHUB_OUTPUT}"
+        # yamllint enable rule:indentation
+      - name: "Apply rulesets (public/enterprise/pro/team only)"
+        # Administration write
+        # https://docs.github.com/en/rest/repos/rules?apiVersion=2022-11-28#create-a-repository-ruleset
+        if: >
+          github.event.repository.visibility == 'public'
+          || steps.organization.outputs.type == 'enterprise'
+          || steps.organization.outputs.type == 'pro'
+        env:
+          REVIEWERS: "${{ steps.contributors.outputs.approvals }}"
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/rulesets.sh \"${REVIEWERS}\" .github/rulesets"
+      - name: "Enable GitHub Pages (public/enterprise only)"
+        # Administration AND Pages write
+        # https://docs.github.com/en/rest/pages/pages?apiVersion=2022-11-28#create-a-github-pages-site
+        if: >
+          github.event.repository.visibility == 'public'
+          || steps.organization.outputs.type == 'enterprise'
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        # Deployed by actions/deploy-pages (release.yml), gh-pages branch
+        # only stores the versioned (mike) documentation
+        run: "./.github/tools/harden/pages.sh"
+      - name: "Allow GitHub Pages deployments from tags (public/enterprise only)"
+        # Administration write, releases (tags) deploy the documentation,
+        # github-pages environment allows the default branch only otherwise
+        # https://docs.github.com/en/rest/deployments/environments?apiVersion=2022-11-28#create-or-update-an-environment
+        if: >
+          github.event.repository.visibility == 'public'
+          || steps.organization.outputs.type == 'enterprise'
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/pages-tags.sh"
+      - name: "Apply general settings for the repository"
+        # Administration write
+        # https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#update-a-repository
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/settings.sh"
+      - name: "Enable security features for the repository (best effort)"
+        # Administration write
+        # https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#update-a-repository
+        continue-on-error: true
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/security.sh"
+        # Default CodeQL conflicts with opentemplate setup
+      - name: "Disable CodeQL default setup (best effort)"
+        # Default setup rejects SARIFs of _security-codeql.yml
+        # (may be enforced by organization security configuration)
+        # Administration write
+        # https://docs.github.com/en/rest/code-scanning/code-scanning?apiVersion=2022-11-28#update-a-code-scanning-default-setup-configuration
+        continue-on-error: true
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/codeql.sh"
+      - name: "Enable discussions"
+        # Discussions cannot be managed via API currently
+        # See here: https://github.com/orgs/community/discussions/46930
+        # Administration write
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/discussions.sh"
+      - name: "Enable immutable releases"
+        # Administration write
+        # https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#enable-immutable-releases
+        # More info:
+        # https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases
+        env:
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/immutable-releases.sh"
+      - name: "Enable private vulnerability reporting (public only)"
+        # Administration write
+        # https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#enable-private-vulnerability-reporting-for-a-repository
+        # More info:
+        # https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
+        if: >
+          github.event.repository.visibility == 'public'
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/private-vulnerability-reporting.sh"
+      - name: "Enable vulnerability alerts and security updates (public only)"
+        # Administration write
+        # https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#enable-vulnerability-alerts
+        # https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#enable-dependabot-security-updates
+        # More info:
+        # https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+        # https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates
+        if: >
+          github.event.repository.visibility == 'public'
+        env:
+          # enq: One-time short-lived token (1 day).
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+        run: "./.github/tools/harden/vulnerability-alerts.sh"
+      - name: "Create PyPI release environment (public/enterprise/pro/team only)"
+        # Administration write
+        # https://docs.github.com/en/rest/deployments/environments?apiVersion=2022-11-28#create-or-update-an-environment
+        if: >
+          github.event.repository.visibility == 'public'
+          || steps.organization.outputs.type == 'enterprise'
+          || steps.organization.outputs.type == 'pro'
+        env:
+          # enq: The setup issue tells you to remove this secret after hardening.
+          GH_TOKEN: "${{ secrets.TEMPLATE_GITHUB_TOKEN }}" # zizmor: ignore[secrets-outside-env]
+          BODY: "${{ steps.release-approvers.outputs.body }}"
+        run: "./.github/tools/harden/pypi.sh"
+      - name: "Close the issue"
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: >
+          gh issue close 1 --reason "completed"
+
+  # Update security-scorecard as hardening increases the score significantly
+  hardened-scorecard:
+    needs: "harden"
+    name: "Hardened Scorecard"
+    permissions:
+      # Required to upload SARIF file to CodeQL.
+      actions: "read" # https://github.com/github/codeql-action/issues/2117
+      security-events: "write" # Writing security events to upload SARIF file
+      contents: "read"
+      id-token: "write" # Needed for GitHub OIDC token if publish_results
+    # enq: globalize.sh expands this to repository path and commit SHA
+    # yamllint disable-line rule:line-length
+    uses: "$/.github/workflows/_security-scorecard.yml"
+    with:
+      sarif: true
+...

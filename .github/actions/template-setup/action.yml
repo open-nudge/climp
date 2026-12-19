@@ -1,0 +1,178 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+name: "Template Setup"
+description: "Setup opennudge/opentemplate template"
+
+inputs:
+  template-repository:
+    description: >
+      Name of the template repository
+    required: true
+  repository:
+    description: >
+      A name of the repository to create
+    required: true
+  template-owner:
+    description: >
+      Owner of the template repository
+    required: true
+  owner:
+    description: >
+      Owner of the repository to create
+    required: true
+  template-description:
+    description: >
+      Description of the template repository
+    required: true
+  description:
+    description: >
+      Description of the repository
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: "Remove template-only blocks"
+      shell: "bash"
+      run: >
+        ./template-setup/delete-blocks.sh
+    - name: "Remove template specific dependent data (e.g. links)"
+      shell: "bash"
+      run: >
+        rm -rf docs/template/index.md docs/template/README.md
+    - name: "Recreate template specific data independently"
+      shell: "bash"
+      run: |
+        cp -r README.md docs/template/README.md
+        cd docs/template
+        ln -s README.md index.md
+    - name: "Remove project-specific directories"
+      shell: "bash"
+      run: >
+        rm -rf src tests
+    - name: "Overwrite files"
+      env:
+        TEMPLATE_REPOSITORY: "${{ inputs.template-repository }}"
+        REPOSITORY: "${{ inputs.repository }}"
+      shell: "bash"
+      # || true if the directory is named the same as the template repository
+      run: |
+        cp -r template-setup/overwrite/* .
+        mv "src/${TEMPLATE_REPOSITORY}" "src/${REPOSITORY}" || true
+    - name: "Change template data"
+      shell: "bash"
+      env:
+        TEMPLATE_REPOSITORY: "${{ inputs.template-repository }}"
+        REPOSITORY: "${{ inputs.repository }}"
+        TEMPLATE_OWNER: "${{ inputs.template-owner }}"
+        OWNER: "${{ inputs.owner }}"
+        TEMPLATE_DESCRIPTION: "${{ inputs.template-description }}"
+        DESCRIPTION: "${{ inputs.description }}"
+        EXCLUDE_LIST: >
+          ./docs/template
+          ./.cache
+          ./.git
+          ./.github/actions
+          ./.github/workflows
+      run: >
+        ./template-setup/rename.sh
+        "${TEMPLATE_REPOSITORY}"
+        "${REPOSITORY}"
+        "${TEMPLATE_OWNER}"
+        "${OWNER}"
+        "${TEMPLATE_DESCRIPTION}"
+        "${DESCRIPTION}"
+        "${EXCLUDE_LIST}"
+    - name: "Skill setup"
+      env:
+        TEMPLATE_REPOSITORY: "${{ inputs.template-repository }}"
+        REPOSITORY: "${{ inputs.repository }}"
+      shell: "bash"
+      # After template data change, which would rename the skill name again
+      # Skill names: lowercase letters, digits, single hyphens (PEP 503 normalized)
+      # || true if the skill is named the same as the template repository
+      run: |
+        skill="$(echo "${REPOSITORY}" | sed -E 's/[-_.]+/-/g' | tr '[:upper:]' '[:lower:]')"
+        skills="src/${REPOSITORY}/.agents/skills"
+        mv "${skills}/${TEMPLATE_REPOSITORY}" "${skills}/${skill}" || true
+        sed -i "s/^name: .*/name: \"${skill}\"/" "${skills}/${skill}/SKILL.md"
+    # We can now work in standard working-directory
+    # Cookiecutter recreated original repository at the same location
+    - name: "Create .gitignore header and specific entries"
+      shell: "bash"
+      # REUSE-IgnoreStart
+      run: |
+        echo '# SPDX-FileCopyrightText: © 2026 GitHub <https://github.com>
+        #
+        # SPDX-License-Identifier: CC0-1.0
+
+        mutants
+        .python-version
+        .venvs
+        .lycheecache
+        ' > .gitignore
+      # REUSE-IgnoreEnd
+    - name: "Add the latest Python .gitignore"
+      shell: "bash"
+      run: >
+        curl
+        https://raw.githubusercontent.com/github/gitignore/main/Python.gitignore
+        >> .gitignore
+    - name: "Add the latest Agents .gitignore"
+      shell: "bash"
+      run: >
+        curl
+        https://raw.githubusercontent.com/github/gitignore/main/Global/Agents.gitignore
+        >> .gitignore
+    - name: "Add Agents specific .gitignore entries"
+      shell: "bash"
+      run: |
+        echo '
+        # Local agent configuration, only the .agents standard is committed
+        .claude/
+        # Skills linked from installed packages are symlinks, own skills are directories
+        .agents/skills/*
+        !.agents/skills/*/' >> .gitignore
+    - name: "Setup uv"
+      uses: "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d" # v10.4.0
+      with:
+        version-file: "uv.lock"
+    - name: "Create uv.lock"
+      shell: "bash"
+      run: >
+        uv lock
+    - name: "Add uv.lock license"
+      shell: "bash"
+      # REUSE-IgnoreStart
+      run: |
+        echo "SPDX-FileCopyrightText: NONE" > uv.lock.license
+        echo "" >> uv.lock.license
+        echo "SPDX-License-Identifier: CC0-1.0" >> uv.lock.license
+      # REUSE-IgnoreEnd
+    - name: "Remove trailing whitespace from .gitignore"
+      shell: "bash"
+      run: >
+        sed --in-place 's/[[:space:]]\+$//' .gitignore
+    - name: "Install markdown formatter"
+      shell: "bash"
+      run: >
+        uv sync --only-group dev-tasks --only-group dev-markdown
+    - name: "Run markdown formatting"
+      continue-on-error: true
+      shell: "bash"
+      run: >
+        uv run --no-sync poe -v fix-markdown
+        $(git diff --name-only --diff-filter=d -- '*.md' ':!template-setup' ':!.agents')
+    - name: "Make all files executable"
+      shell: "bash"
+      run: >
+        find . -type f -name "*.sh" -exec chmod a+x {} +
+    - name: "Git status"
+      shell: "bash"
+      run: >
+        git status
+...

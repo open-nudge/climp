@@ -1,0 +1,242 @@
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileContributor: szymonmaszke <github@maszke.co>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+---
+header:
+  schema-version: "1.0.0"
+  last-updated: "2026-09-16"
+  expiration-date: "2027-09-16T00:00:00Z"
+  project-url: >
+    https://github.com/open-nudge/opentemplate
+  changelog: >
+    https://github.com/open-nudge/opentemplate/blob/main/CHANGELOG.md
+  license: >
+    https://github.com/open-nudge/opentemplate/blob/main/LICENSE
+project-lifecycle:
+  status: "wip"
+  bug-fixes-only: false
+  core-team:
+    - name: "open-nudge"
+      uri: "https://github.com/open-nudge"
+      role: "owner"
+  roadmap: >
+    https://github.com/open-nudge/opentemplate/blob/main/ROADMAP.md
+contribution-policy:
+  accepts-pull-requests: true
+  accepts-automated-pull-requests: true
+  code-of-conduct: >
+    https://github.com/open-nudge/opentemplate/blob/main/CODE_OF_CONDUCT.md
+  contributing-policy: >
+    https://github.com/open-nudge/opentemplate/blob/main/CONTRIBUTING.md
+documentation:
+  - "https://open-nudge.github.io/opentemplate"
+distribution-points:
+  - "https://github.com/open-nudge/opentemplate"
+  - "https://github.com/open-nudge/opentemplate/releases"
+security-artifacts:
+  threat-model:
+    threat-model-created: false
+  self-assessment:
+    self-assessment-created: true
+    evidence-url:
+      - "https://github.com/open-nudge/opentemplate/blob/main/SECURITY-SELF-ASSESSMENT.md"
+security-testing:
+  # SCA
+  - tool-type: "sca"
+    tool-name: "uv audit"
+    tool-url: "https://docs.astral.sh/uv/"
+    tool-version: "latest"
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+    comment: |
+      - "uv audit is ran locally (prek), during CI, on the main branch and before every release."
+      - "It checks uv.lock dependencies for known vulnerabilities."
+      - "Pull requests list findings in the job summary only."
+      - Sarif files are uploaded to the GitHub Security tab
+      from the main branch (push and weekly) and from release tags
+      (category /tool:uv-audit/scope:dependencies/language:python)
+      and attested in releases
+  - tool-type: "sca"
+    tool-name: "GuardDog"
+    tool-url: "https://github.com/DataDog/guarddog"
+    tool-version: "latest"
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+    comment: |
+      - "GuardDog runs on every pull request (required), on the main branch, weekly and before every release."
+      - "It checks runtime dependencies (core and extras tiers) and GitHub Actions for malicious code."
+      - "Pull requests scan only the extras tier (which includes core)."
+      - "GuardDog findings (heuristics) do not fail pull requests, they are listed in the job summary only."
+      - Sarif files are uploaded to the GitHub Security tab
+      from the main branch (push and weekly) and from release tags
+      (categories /tool:guarddog/scope:dependencies-<tier>/language:python
+      and /tool:guarddog/scope:actions/language:actions)
+      and attested in releases
+  - tool-type: "sca"
+    tool-name: "Trivy"
+    tool-url: "https://github.com/aquasecurity/trivy"
+    tool-version: "latest"
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+    comment: |
+      - "Trivy scans every Python SBOM on every pull request, weekly and before every release."
+      - "The newest Trivy release published at least 7 days ago is used."
+      - "It also checks licenses of the distributed environments (core and extras tiers)."
+      - "Pull requests check only the extras tier (which includes core)."
+      - "Disallowed licenses of core and optional dependencies fail the job."
+      - "The job is required to merge pull requests and blocks releases."
+      - "Pull requests list vulnerabilities in the job summary only."
+      - Sarif files are uploaded to the GitHub Security tab
+      weekly (main branch and latest release) and from release tags
+      (categories /tool:trivy/scope:sbom-<name>/language:python
+      and /tool:trivy/scope:licenses-<name>/language:python)
+      and attested in releases together with the SBOMs
+      and the Trivy configuration (.trivy.yaml, .trivyignore.yaml)
+  # SAST
+  - tool-type: "sast"
+    tool-name: "Security Scorecard"
+    tool-url: "https://openssf.org/projects/scorecard/"
+    tool-version: "latest"
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: false
+    comment: |
+      - "OpenSSF Scorecard is run periodically on the main branch."
+      - "It assess the security posture of the project."
+      - Sarif files are uploaded to the GitHub Security tab
+      (only for open source projects,
+      category /tool:scorecard/scope:repository/language:all)
+  - tool-type: "sast"
+    tool-name: "Semgrep"
+    tool-url: "https://semgrep.dev/"
+    tool-version: "latest"
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+    comment: |
+      - "Semgrep security analysis is ran during CI and before every release."
+      - "It checks for known Python vulnerabilities."
+      - "It is an open-source version instead of Semgrep CI"
+      - "Pull requests list findings in the job summary only."
+      - Sarif files are uploaded to the GitHub Security tab
+      from the main branch (push and weekly) and from release tags
+      (for open source projects,
+      category /tool:semgrep/scope:repository/language:all)
+      and attested in releases
+  - tool-type: "sast"
+    tool-name: "CodeQL"
+    tool-url: "https://codeql.github.com/"
+    tool-version: "latest"
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+    comment: |
+      - "CodeQL analysis is ran during CI, on the main branch and before every release."
+      - "It checks GitHub Actions workflows only (Python is not analyzed)."
+      - "Pull requests fail on any finding, findings are listed in the job summary."
+      - Sarif files are uploaded to the GitHub Security tab
+      from the main branch (push and weekly) and from release tags
+      (for open source projects,
+      category /tool:codeql/scope:workflows/language:actions)
+      and attested in releases
+  - tool-type: "sast"
+    tool-name: "zizmor"
+    tool-url: "https://github.com/zizmorcore/zizmor"
+    tool-version: "latest"
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+    comment: |
+      - "zizmor analysis is ran during CI, on the main branch and before every release."
+      - "It checks GitHub Actions workflows and actions security."
+      - Sarif files are uploaded to the GitHub Security tab
+      from the main branch (push and weekly) and from release tags
+      (for open source projects,
+      category /tool:zizmor/scope:workflows/language:actions)
+      and attested in releases
+  - tool-type: "sast"
+    tool-name: "Prek hooks"
+    tool-url: >
+      https://github.com/open-nudge/opentemplate/blob/main/prek.toml
+    tool-version: "latest"
+    integration:
+      ad-hoc: true
+      ci: true
+      before-release: false
+    comment: |
+      - "Prek hooks are used for static analysis and code formatting."
+      - "Check the URL for the list of prek hooks."
+      - "WARNING: These hooks might be skipped by the developer"
+security-contacts:
+  - type: "website"
+    value: >
+      https://github.com/open-nudge/opentemplate/security/policy
+vulnerability-reporting:
+  accepts-vulnerability-reports: true
+  security-policy: >
+    https://github.com/open-nudge/opentemplate/security/policy
+  comment: >
+    The first and best way to report a vulnerability is by using
+    private security issues in GitHub.
+dependencies:
+  third-party-packages: true
+  dependencies-lists:
+    - "https://github.com/open-nudge/opentemplate/blob/main/pyproject.toml"
+  env-dependencies-policy:
+    policy-url: >
+      https://github.com/open-nudge/opentemplate/blob/main/SECURITY-DEPENDENCY.md
+  sbom:
+    - sbom-file: >
+        https://github.com/open-nudge/opentemplate/releases
+      sbom-format: "spdx"
+      sbom-url: >
+        https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/exporting-a-software-bill-of-materials-for-your-repository
+      sbom-creation: |
+        GitHub SBOM is created by CI using GitHub CLI for every release.
+
+        This SBOM file mostly contains automatically detected dependencies
+        by GitHub (e.g. GitHub Actions, workflows etc.)
+
+        Note: This SBOM does not contain Python dependencies, it is included
+        in the cyclonedx SBOM!
+
+        It can be accessed from the release page of the repository or from
+        the Insights tab of the repository (as described by sbom-url).
+    - sbom-file: >
+        https://github.com/open-nudge/opentemplate/releases
+      sbom-format: "cyclonedx"
+      sbom-url: "https://github.com/CycloneDX/cyclonedx-python"
+      sbom-creation: |
+        Python CycloneDX SBOM is created by CI using GitHub CLI
+        for every release.
+
+        This SBOM file contains automatically detected Python dependencies
+        of the project (generated by CycloneDX).
+
+        Note: This SBOM does not contain non-Python dependencies, it is included
+        in the GitHub SBOM!
+
+        It can be accessed from the release page of the repository or from
+        the Insights tab of the repository (as described by sbom-url).
+    - sbom-file: >
+        https://github.com/open-nudge/opentemplate/releases
+      sbom-format: "cyclonedx"
+      sbom-url: "https://github.com/tox-dev/python-sbom"
+      sbom-creation: |
+        Wheel CycloneDX SBOM is created by python-sbom (hatchling build hook)
+        during every release build and embedded in the wheel (PEP 770).
+
+        It can be accessed from the wheel (.dist-info/sboms/).
+...
