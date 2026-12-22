@@ -341,7 +341,11 @@ cache-keys = [
 [tool.uv.audit]
 ignore = []
 # Advisories without a fix, reported again once a fix is released
-ignore-until-fixed = []
+ignore-until-fixed = [
+  # pillow (CVE-2026-137940): crash in ImageMath, which is unused here;
+  # pillow is a docs-only dependency (dev-docs)
+  "GHSA-rr9w-vmjp-9cg9",
+]
 
 [tool.ruff]
 line-length = 110

@@ -248,6 +248,8 @@ class Message(climp.cli.exception.Handler):
 app = registry.typer(typer.Typer(), exception=Message())
 ```
 
+- Pass the built-in `climp.cli.exception.Message()` to print the message
+    alone.
 - `output`, `progress` and `elicitation` work the same way: subclass the
     `Handler` of the `climp.cli` module with that name.
 - Name a command and its tool with `name=` of `registry.function`, for

@@ -60,7 +60,7 @@ their subclasses.
     - `output.py` - `Print`
     - `media.py` - `Save` writes bytes to numbered files. Each `Save` has its
         own folder, so commands never overwrite each other
-    - `exception.py` - `Print` (the default) and `Raise`
+    - `exception.py` - `Print` (the default), `Message` and `Raise`
     - `progress.py` - `Typer` (the Typer default), `Rich` (the argparse
         default) and `Ascii` (argparse without Rich)
     - `elicitation.py` - `Typer` (the Typer default) and `Terminal` (the

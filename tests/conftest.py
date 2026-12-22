@@ -26,7 +26,6 @@ import typing
 import fastmcp
 import fastmcp.client.elicitation
 import typer
-import typer.testing
 
 import hypothesis
 import pytest
@@ -210,6 +209,16 @@ def elicitation() -> Elicitation:
 
 
 @pytest.fixture(scope="module")
+def exception() -> climp.cli.exception.Handler:
+    """Exception handler of the CLIs.
+
+    Returns:
+        `Raise`, so the exception of a command reaches the test.
+    """
+    return climp.cli.exception.Raise()
+
+
+@pytest.fixture(scope="module")
 def rounds() -> int | None:
     """Rounds of input a command answers.
 
@@ -220,10 +229,12 @@ def rounds() -> int | None:
 
 
 @pytest.fixture(scope="module")
-def typer_app(
+# enq: pytest passes every handler of the CLI as a parameter
+def typer_app(  # noqa: PLR0913, PLR0917
     registry: climp.Registry,
     capture: Capture,
     elicitation: Elicitation,
+    exception: climp.cli.exception.Handler,
     progress: type[climp.cli.progress.Handler] | None,
     rounds: int | None,
 ) -> typer.Typer:
@@ -236,6 +247,8 @@ def typer_app(
             Output keeping the results.
         elicitation:
             Elicitation handler answering from its `answers`.
+        exception:
+            Exception handler of the commands.
         progress:
             Class of the progress handler, `None` for the backend's default.
         rounds:
@@ -246,7 +259,6 @@ def typer_app(
     """
     # Without a callback Typer runs a lone command without its name
     app = typer.Typer(callback=lambda: None)
-    exception = climp.cli.exception.Raise()
     handler = None if progress is None else progress()
     return registry.typer(
         app, output=capture, exception=exception, progress=handler, elicitation=elicitation, rounds=rounds
@@ -254,10 +266,12 @@ def typer_app(
 
 
 @pytest.fixture(scope="module")
-def argparse_parser(
+# enq: pytest passes every handler of the CLI as a parameter
+def argparse_parser(  # noqa: PLR0913, PLR0917
     registry: climp.Registry,
     capture: Capture,
     elicitation: Elicitation,
+    exception: climp.cli.exception.Handler,
     progress: type[climp.cli.progress.Handler] | None,
     rounds: int | None,
 ) -> argparse.ArgumentParser:
@@ -270,6 +284,8 @@ def argparse_parser(
             Output keeping the results.
         elicitation:
             Elicitation handler answering from its `answers`.
+        exception:
+            Exception handler of the commands.
         progress:
             Class of the progress handler, `None` for the backend's default.
         rounds:
@@ -279,7 +295,6 @@ def argparse_parser(
         The parser.
     """
     parser = argparse.ArgumentParser()
-    exception = climp.cli.exception.Raise()
     handler = None if progress is None else progress()
     return registry.argparse(
         parser, output=capture, exception=exception, progress=handler, elicitation=elicitation, rounds=rounds
@@ -440,10 +455,15 @@ def _typer(
             Answers by request key.
 
     Returns:
-        The captured result. An exception of the command is raised again.
+        The captured result.
+
+    Raises:
+        SystemExit:
+            With the exit code of a failed command, as argparse does.
     """
     elicitation.answers = answers
-    typer.testing.CliRunner().invoke(app, command, catch_exceptions=False)
+    if code := app(command, standalone_mode=False):
+        raise SystemExit(code)
     return capture.results.pop()
 
 

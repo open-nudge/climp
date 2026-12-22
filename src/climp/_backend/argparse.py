@@ -124,8 +124,7 @@ def _command(function: Function, configuration: Configuration) -> Command:
             name: None if parsed[name] == [] and parameter.default is None else parsed[name]
             for name, parameter in function.parameters.items()
         }
-        # enq: tests raise exceptions again, so no command exits with 1
-        if _cli.run(function, arguments, configuration, argparse=namespace):  # pragma: no cover
+        if _cli.run(function, arguments, configuration, argparse=namespace):
             sys.exit(1)
 
     return inner

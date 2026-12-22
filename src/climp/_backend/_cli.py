@@ -64,8 +64,7 @@ def run(
         if isinstance(exception, passthrough):  # pragma: no cover
             raise
         configuration.exception(exception)
-        # enq: tests raise exceptions again, so no command exits with 1
-        return True  # pragma: no cover
+        return True
     return result.is_error
 
 
