@@ -291,7 +291,9 @@ if climp.available.RICH:
         @typing.override
         def stop(self) -> None:
             """Stop the display if shown, after the command ran or raised."""
-            self.display.stop()
+            # Rich ends even a display never shown with a new line off terminals
+            if self.task is not None:
+                self.display.stop()
 
         @typing.override
         def __call__(self, progress: float, total: float | None, message: str | None) -> None:

@@ -93,8 +93,7 @@ def _command[**Params](function: Function, configuration: Configuration) -> Call
         """
         native = None if function.context is None else arguments[function.context]
         if _cli.run(function, arguments, configuration, typer.Exit, typer.Abort, typer=native):
-            # enq: tests raise exceptions again, so no command exits with 1
-            raise typer.Exit(1)  # pragma: no cover
+            raise typer.Exit(1)
 
     parameters = [
         parameter.replace(annotation=typer.Context)

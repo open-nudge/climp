@@ -12,8 +12,6 @@ with code 1__:
 
 Example:
 ```python
-import sys
-
 import typer
 
 import climp
@@ -27,14 +25,7 @@ def divide() -> float:
     return 1 / 0
 
 
-class Message(climp.cli.exception.Handler):
-    '''Print only the message of the exception.'''
-
-    def __call__(self, exception: Exception) -> None:
-        print(exception, file=sys.stderr)
-
-
-app = registry.typer(typer.Typer(), exception=Message())
+app = registry.typer(typer.Typer(), exception=climp.cli.exception.Message())
 ```
 
 Note:
@@ -45,6 +36,7 @@ Note:
 from __future__ import annotations
 
 import abc
+import sys
 import traceback
 import typing
 
@@ -101,6 +93,20 @@ class Print(Handler):
                 Exception raised by the command.
         """
         traceback.print_exception(exception)
+
+
+class Message(Handler):
+    """Print the message of the error alone, as any command-line tool."""
+
+    @typing.override
+    def __call__(self, exception: Exception) -> None:
+        """Print the message to stderr.
+
+        Args:
+            exception:
+                Exception raised by the command.
+        """
+        sys.stderr.write(f"{exception}\n")
 
 
 class Raise(Handler):

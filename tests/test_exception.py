@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import functools
 import pathlib
+import re
 import typing
 
 import mcp_types
@@ -147,22 +148,45 @@ def test_definition(error: type[climp.exception.ClimpError], definition: typing.
 
 
 @pytest.mark.parametrize(
+    ("exception", "expected"),
+    (
+        (climp.cli.exception.Print(), r"Traceback .*Error: {error}\nSystemExit: 1"),
+        (climp.cli.exception.Message(), r"{error}\nSystemExit: 1"),
+        (climp.cli.exception.Raise(), r"\w+Error: {error}"),
+    ),
+    scope="module",
+)
+@pytest.mark.parametrize(
     ("function", "error"),
     (
-        (roots, climp.exception.UnsupportedRequestError),
-        (forever, climp.exception.RoundsExceededError),
+        (roots, climp.exception.UnsupportedRequestError("roots")),
+        (forever, climp.exception.RoundsExceededError("forever", 1)),
     ),
 )
-def test_command(function: typing.Any, error: type[climp.exception.ClimpError], runner: typing.Any) -> None:
-    """A command raises when it cannot answer a request or asks too often.
+def test_command(
+    function: typing.Any,
+    error: climp.exception.ClimpError,
+    expected: str,
+    runner: typing.Any,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Each handler reports a request no CLI answers and too many rounds.
 
     Args:
         function:
             Registered function making the mistake.
         error:
             Error the command raises.
+        expected:
+            Pattern of stderr, followed by the exception leaving the command.
         runner:
             Runs the function on a CLI backend.
+        capsys:
+            Captures stderr of the command.
     """
-    with pytest.raises(error):
+    with pytest.raises((type(error), SystemExit)) as raised:
         runner(function)
+
+    outcome = f"{capsys.readouterr().err}{raised.typename}: {raised.value}"
+    pattern = expected.format(error=re.escape(f"{error}"))
+    assert re.fullmatch(pattern, outcome, re.DOTALL)
